@@ -1,0 +1,126 @@
+\begin{thebibliography}{10}
+
+\bibitem{ATV}
+Noga Alon, Zs. Tuza, and M.~Voigt.
+\newblock Choosability and fractional chromatic numbers.
+\newblock {\em Discrete Mathematics}, 165--166:31--38, 1997.
+\newblock \href{https://doi.org/10.1016/S0012-365X(96)00159-8}{doi:10.1016/S0012-365X(96)00159-8}.
+
+\bibitem{AV}
+Noga Alon and V{\u a}n~H. V{\~u}.
+\newblock Anti-{Hadamard} matrices, coin weighing, threshold gates, and indecomposable hypergraphs.
+\newblock {\em Journal of Combinatorial Theory, Series A}, 79(1):133--160, 1997.
+\newblock \href{https://doi.org/10.1006/jcta.1997.2780}{doi:10.1006/jcta.1997.2780}.
+
+\bibitem{BHPS}
+L.~Babai, K.~A. Hansen, V.~V. Podolskii, and Xiaoming Sun.
+\newblock Weights of exact threshold functions.
+\newblock {\em Izvestiya: Mathematics}, 85(6):1039--1059, 2021.
+\newblock \href{https://doi.org/10.1070/IM9113}{doi:10.1070/IM9113}.
+
+\bibitem{BHKS}
+Marthe Bonamy, Karol{\'\i}na Hylasov{\'a}, Tom{\'a}{\v s} Kaiser, and Jean-S{\'e}bastien Sereni.
+\newblock Lower bound on the maximum denominator of fractional chromatic numbers.
+\newblock {\em The Electronic Journal of Combinatorics}, 33(2):P2.38, 2026.
+\newblock \href{https://doi.org/10.37236/14524}{doi:10.37236/14524}.
+
+\bibitem{CFGG}
+F.~R.~K. Chung, Z.~F{\"u}redi, M.~R. Garey, and R.~L. Graham.
+\newblock On the fractional covering number of hypergraphs.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 1(1):45--49, 1988.
+\newblock \href{https://doi.org/10.1137/0401005}{doi:10.1137/0401005}.
+
+\bibitem{CGJ}
+V.~Chv{\'a}tal, M.~R. Garey, and D.~S. Johnson.
+\newblock Two results concerning multicoloring.
+\newblock In B.~Alspach, P.~Hell, and D.~J. Miller, editors, {\em Algorithmic Aspects of Combinatorics}, volume~2 of {\em Annals of Discrete Mathematics}, pages 151--154. North-Holland, Amsterdam, 1978.
+\newblock \href{https://doi.org/10.1016/S0167-5060(08)70329-7}{doi:10.1016/S0167-5060(08)70329-7}.
+
+\bibitem{DHMS}
+Zden{\v e}k Dvo{\v r}{\'a}k, Karol{\'i}na Hylasov{\'a}, David Mik{\v s}an{\'i}k, and Jean-S{\'e}bastien Sereni.
+\newblock On the complexity of certification of large fractional chromatic number.
+\newblock Preprint, \href{https://hal.science/hal-05549935v1}{{HAL} hal-05549935v1}, 2026.
+
+\bibitem{Fisher}
+David~C. Fisher.
+\newblock Fractional colorings with large denominators.
+\newblock {\em Journal of Graph Theory}, 20(4):403--409, 1995.
+\newblock \href{https://doi.org/10.1002/jgt.3190200403}{doi:10.1002/jgt.3190200403}.
+
+\bibitem{GR}
+Chris Godsil and Gordon Royle.
+\newblock {\em Algebraic Graph Theory}, volume 207 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, New York, 2001.
+\newblock \href{https://doi.org/10.1007/978-1-4613-0163-9}{doi:10.1007/978-1-4613-0163-9}.
+
+\bibitem{GS}
+R.~L. Graham and N.~J.~A. Sloane.
+\newblock Anti-{Hadamard} matrices.
+\newblock {\em Linear Algebra and its Applications}, 62:113--137, 1984.
+\newblock \href{https://doi.org/10.1016/0024-3795(84)90090-9}{doi:10.1016/0024-3795(84)90090-9}.
+
+\bibitem{GLS}
+M.~Gr{\"o}tschel, L.~Lov{\'a}sz, and A.~Schrijver.
+\newblock The ellipsoid method and its consequences in combinatorial optimization.
+\newblock {\em Combinatorica}, 1(2):169--197, 1981.
+\newblock \href{https://doi.org/10.1007/BF02579273}{doi:10.1007/BF02579273}.
+
+\bibitem{Hastad}
+Johan H{\aa}stad.
+\newblock On the size of weights for threshold gates.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 7(3):484--492, 1994.
+\newblock \href{https://doi.org/10.1137/S0895480192235878}{doi:10.1137/S0895480192235878}.
+
+\bibitem{LPU}
+M.~Larsen, J.~Propp, and D.~Ullman.
+\newblock The fractional chromatic number of {Mycielski}'s graphs.
+\newblock {\em Journal of Graph Theory}, 19(3):411--416, 1995.
+\newblock \href{https://doi.org/10.1002/jgt.3190190313}{doi:10.1002/jgt.3190190313}.
+
+\bibitem{Lin}
+Wensong Lin.
+\newblock Multicoloring and {Mycielski} construction.
+\newblock {\em Discrete Mathematics}, 308(16):3565--3573, 2008.
+\newblock \href{https://doi.org/10.1016/j.disc.2007.07.015}{doi:10.1016/j.disc.2007.07.015}.
+
+\bibitem{Lubell}
+D.~Lubell.
+\newblock A short proof of {Sperner}'s lemma.
+\newblock {\em Journal of Combinatorial Theory}, 1(2):299, 1966.
+\newblock \href{https://doi.org/10.1016/S0021-9800(66)80035-2}{doi:10.1016/S0021-9800(66)80035-2}.
+
+\bibitem{SU}
+Edward~R. Scheinerman and Daniel~H. Ullman.
+\newblock {\em Fractional Graph Theory: A Rational Approach to the Theory of Graphs}.
+\newblock John Wiley \& Sons, New York, 1997.
+\newblock \href{https://www.ams.jhu.edu/ers/wp-content/uploads/2015/12/fgt.pdf}{Authors' edition}.
+
+\bibitem{Stahl}
+Saul Stahl.
+\newblock {$n$}-tuple colorings and associated graphs.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 20(2):185--203, 1976.
+\newblock \href{https://doi.org/10.1016/0095-8956(76)90010-1}{doi:10.1016/0095-8956(76)90010-1}.
+
+\bibitem{Tardif}
+Claude Tardif.
+\newblock Fractional chromatic numbers of cones over graphs.
+\newblock {\em Journal of Graph Theory}, 38(2):87--94, 2001.
+\newblock \href{https://doi.org/10.1002/jgt.1025}{doi:10.1002/jgt.1025}.
+
+\bibitem{HX}
+Jan van~den Heuvel and Xinyi Xu.
+\newblock Multi-colouring of {Kneser} graphs: notes on {Stahl}'s conjecture.
+\newblock Preprint, \href{https://arxiv.org/abs/2407.05730v2}{arXiv:2407.05730v2}, 2025.
+
+\bibitem{XZ}
+Xinbo Xu and Xuding Zhu.
+\newblock Bounds on the maximum reduced denominator of the fractional chromatic numbers of {$n$}-vertex graphs.
+\newblock Preprint, \href{https://arxiv.org/abs/2610.41771v2}{arXiv:2610.41771v2}, 2026.
+
+\bibitem{Ziegler}
+G{\"u}nter~M. Ziegler.
+\newblock Lectures on {0/1}-polytopes.
+\newblock In Gil Kalai and G{\"u}nter~M. Ziegler, editors, {\em Polytopes --- Combinatorics and Computation}, volume~29 of {\em DMV Seminar}, pages 1--41. Birkh{\"a}user, Basel, 2000.
+\newblock \href{https://doi.org/10.1007/978-3-0348-8438-9_1}{doi:10.1007/978-3-0348-8438-9\_1}.
+
+\end{thebibliography}

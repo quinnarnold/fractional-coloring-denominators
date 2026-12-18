@@ -1,0 +1,2054 @@
+\pdfoutput=1
+% The figure is drawn in TeX, with no external graphics to convert.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.535in,textheight=9.12in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\mass}[1]{\lVert#1\rVert}
+\newcommand{\mask}{\mathbf S}
+\newcommand{\old}{\mathbf P}
+\newcommand{\new}{\mathbf Q}
+\DeclareMathOperator{\sgn}{sgn}
+
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{0.6em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\bitset}{\mathrm{Bit}}
+\newcommand{\avgset}{\mathrm{Avg}}
+\newcommand{\nctrl}{n_{\rm c}}
+\newcommand{\reserve}{n_{\rm res}}
+\newcommand{\hmin}{h_{\min}}
+\newcommand{\hmax}{h_{\max}}
+\newcommand{\cf}{\chi_f}
+\newcommand{\pos}{\Z_{>0}}
+
+\title{Large denominators and optimal multiplicities in fractional graph coloring}
+\hypersetup{pdftitle={Large denominators and optimal multiplicities in fractional graph coloring},pdfauthor={Quinn Arnold}}
+% Balance the two lines without a line break in the title metadata.
+\makeatletter
+\let\fulltitle\@title
+\renewcommand{\@title}{\parbox{.70\textwidth}{\centering\fulltitle}}
+\makeatother
+\author{Quinn Arnold\thanks{Results obtained with an autonomous AI research system;
+  see ``How this work was produced'' at the end of the paper.}\\[-2pt]
+  \normalsize Bryant University, Smithfield, RI, USA\\[-2pt]
+  \normalsize\texttt{qarnold005@gmail.com}\\[-1.2em]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D_n$ be the largest reduced denominator of the fractional chromatic
+number of a graph on $n$ vertices. We prove that $\log_2 D_n=\frac12 n\log_2
+n-\Theta(n)$, so the classical determinant bound is tight up to a factor
+$2^{O(n)}$. Previous lower bounds were exponential; the best, which
+follows from the tower formula of Xu and Zhu, is
+$D_n\ge 3^{n/3-O(\log n)}$ for every sufficiently large $n$.
+
+Our construction starts with graphs for which the denominator is one, yet
+every optimal coloring must give each vertex many colors. For every
+sufficiently large $n$ we construct an $n$-vertex graph of fractional
+chromatic number three whose optimal multiplicities are precisely the
+positive multiples of an integer $q\ge n^{n/2}2^{-O(n)}$. Adding one
+specified edge raises the fractional chromatic number by $(1+o(1))/(3q)$,
+forcing a reduced denominator of at least $(3-o(1))q$.
+\end{abstract}
+
+\begin{center}
+\small
+\textit{2020 Mathematics Subject Classification}\quad Primary 05C15, secondary 05C35, 05C72\\
+\textit{Keywords}\quad Fractional chromatic number, reduced denominator, multicoloring.
+\end{center}
+
+\section{Introduction}\label{sec:intro}
+
+In a $(k:t)$-coloring of a finite simple graph $G$ on $n$ vertices, each
+vertex receives a set of $t>0$ colors from a palette of $k$, and adjacent
+vertices receive disjoint sets. The cost of such a coloring is $k/t$, and
+the fractional chromatic number $\cf(G)$ is the minimum cost over all of
+them~\cite{SU}. We are interested in the least multiplicity $\mu(G)$
+attaining this minimum and in the denominator $\den(\cf(G))$ of the
+minimum in lowest terms. Every optimal coloring has cost $\cf(G)=k/t$, so the
+reduced denominator divides $t$ and in particular divides $\mu(G)$.
+
+How large can $\mu(G)$ be when $\cf(G)$ is an integer and the denominator
+gives only the trivial lower bound of one? We shall see that even at
+$\cf(G)=3$ the answer comes within a factor $2^{O(n)}$ of the determinant
+bound. For $n\ge3$ put
+\[
+  D_n=\max_{\abs{V(G)}=n}\den(\cf(G)),\qquad
+  M_n=\max_{\substack{\abs{V(G)}=n\\ \cf(G)=3}}\mu(G),
+\]
+and write $\T(G)=\{t\in\pos:G\text{ admits a }(3t:t)\text{-coloring}\}$,
+so that $\mu(G)=\min\T(G)$ whenever $\cf(G)=3$. Throughout the paper, $\log$ denotes the logarithm to base two and
+$\ln$ the natural logarithm.
+
+\begin{theorem}\label{thm:max}
+For each of the two choices $d(n)=D_n$ and $d(n)=M_n$ we have
+\[
+                 \log d(n)=\tfrac12 n\log n-\Theta(n).
+\]
+\end{theorem}
+
+The upper bounds are classical consequences of Cramer's rule and Hadamard's
+inequality, and we recall them at the end of this section. Both lower bounds
+come from a single pair of graphs, one with a large least optimal
+multiplicity and the other obtained from it by adding one edge.
+
+\begin{theorem}\label{thm:pair}
+For every $\eps>0$ and all sufficiently large $n$ there exist a connected graph $H$
+of order $n$, a nonedge $uv$ of $H$ and an integer $q\ge n^{n/2}2^{-O_\eps(n)}$ such that
+\[
+   \cf(H)=3,\qquad \T(H)=q\pos,\qquad
+   3<\cf(H+uv)\le 3+\frac{4}{9q}.
+\]
+In every $(3t:t)$-coloring of $H$ the vertices $u$ and $v$ share exactly $t/q$ colors.
+Both graphs have chromatic number four and a common vertex cover of
+size at most $n^\eps$, and for fixed $\eps$ the pairs can be chosen so
+that, as $n\to\infty$,
+\begin{equation}\label{eq:limit}
+                  q\bigl(\cf(H+uv)-3\bigr)\longrightarrow 1/3.
+\end{equation}
+\end{theorem}
+
+\Needspace{6\baselineskip}
+Thus $H$ gives the lower bound for $M_n$ and $H+uv$ the one for $D_n$, with
+the two conclusions linked by the forced overlap at $u,v$. Since these
+vertices share a $1/q$ fraction of their colors at cost three, we can
+start at multiplicity $q$ and replace their one common color at $v$ by
+a fresh color, giving cost $3+1/q$. The new minimum lies strictly above three and so close to
+it that its reduced denominator must be large.
+
+The limit in \eqref{eq:limit} says that separating the two vertices costs
+asymptotically one third as much as replacing their common color. Write
+$\delta_n$ for the least positive increase in $\cf$ on adding one edge
+to a graph of order $n$. Since two distinct rationals of denominators at
+most $D_n$ differ by at least $D_n^{-2}$, \cref{thm:pair} gives
+\[
+                  D_n^{-2}\le\delta_n\le n^{-n/2}2^{O(n)}.
+\]
+Our example starts from an integral value of $\cf$. For such starting
+values the elementary lower bound improves to $D_n^{-1}$, which matches
+our upper bound up to a factor $2^{O(n)}$. The replacement argument already suffices for
+\cref{thm:max}, so readers interested only in the two maxima may skip
+\cref{app:edge}, which explains the factor $1/3$.
+
+The construction represents sets of colors by triangles called signals
+and uses a chain of halvings to fix the number of common colors at $u,v$.
+Lean~4 verifies both theorems with a related graph that identifies equal
+signals, imposes extra comparisons and uses a separate chain for the
+edge insertion (\cref{app:lean}).
+
+\paragraph{Previous work.}
+Erd\H os asked whether $\mu(G)\le n$, a question also raised independently
+by Chv\'atal, Garey and Johnson~\cite[pp.~153--154]{CGJ}.
+They proved the general upper bound $\mu(G)\le n^{n/2}$ and answered
+the question in the negative by joining cycles of lengths $2p_i+1$ for
+the first $j$ primes $p_1,\ldots,p_j$. For the resulting graph of order
+$n=j+2\sum_{i=1}^j p_i$ their calculation and the prime number theorem give
+\[
+  \cf(G)=2j+\sum_{i=1}^j\frac1{p_i},\qquad
+ \mu(G)=\prod_{i=1}^j p_i
+       =\exp\!\left((1+o(1))\sqrt{n\ln n/2}\right).
+\]
+The product is also the reduced denominator, since multiplying the displayed
+sum by it gives an integer nonzero modulo each $p_i$.
+
+Fisher~\cite[Theorem~1 and Corollary~2]{Fisher} studied the same least
+multiplicity, denoted there by $m(G)$, and showed that it again equals
+the reduced denominator for the iterated Mycielskians of $K_3$.
+For the $j$th such graph, of order $n=2^{j+2}-1$, his two bounds give
+\[
+   \mu(G)=\den(\cf(G))\sim\frac{\lambda_{\rm F}^{n+1}}{\sqrt{2\log(n+1)}},
+   \qquad \lambda_{\rm F}=1.346193\ldots.
+\]
+To see why equality persists, suppose $\cf(G)=p_0/b_0$ in lowest terms
+and $G$ has a $(p_0:b_0)$-coloring, as holds initially for the triangle.
+The Mycielskian retains $G$, adds an independent set of clones each
+adjacent to the original neighbors of its vertex, and joins a new apex
+to all the clones and to no other vertices. By Larsen, Propp and
+Ullman~\cite{LPU} its fractional chromatic number is
+\[
+  \frac{p_0}{b_0}+\frac{b_0}{p_0}=\frac{p_0^2+b_0^2}{p_0b_0},
+\]
+again in lowest terms since the numerator is coprime to both factors of
+the denominator. For a coloring attaining the new denominator, take $p_0$ disjoint
+copies of the old palette and give each original vertex its colors in
+every copy. Give each clone the
+colors of its original in the first $p_0-b_0$ copies and the same $b_0^2$
+fresh colors, and give the apex all the colors in the last $b_0$ copies.
+Each clone thus avoids the colors of its neighbors and receives
+$(p_0-b_0)b_0+b_0^2=p_0b_0$ colors, just as the originals and the apex do.
+
+Lin~\cite{Lin} studied multicolorings of generalized Mycielskians,
+obtaining further examples in which the least optimal multiplicity
+grows exponentially with the order. The fractional chromatic number is
+not an integer along Fisher's sequence. He also exhibited a graph with
+$\cf=3$ and $\mu=2$~\cite[Figure~2]{Fisher}.
+
+Dvo\v r\'ak, Hylasov\'a, Mik\v san\'ik and Sereni~\cite[p.~2]{DHMS}
+cite Fisher's $1.34^n$ lower bound in their study of dual certificates
+for $\cf$. If nonnegative integer vertex weights certify $\cf$ as the
+ratio of their sum to the maximum weight of an independent set, the
+reduced denominator divides this maximum. For approximate lower bounds
+they ask how many weight assignments and how many distinct weights per
+assignment suffice.
+
+Bonamy, Hylasov\'a, Kaiser
+and Sereni~\cite[Theorem~1]{BHKS} raised the lower bound on $\limsup
+D_n^{1/n}$ to $\sqrt 2$, and Xu and Zhu~\cite[v2, Theorems~1.1 and~1.4]{XZ}
+improved the bounds in both directions, proving
+\[
+ \limsup_{n\to\infty} D_n^{1/n}\ge 3^{1/3},\qquad
+ D_n\le \mathfrak b_n\, n^{-\frac12\log n+\frac14\log\log n+O(1)},\qquad
+ \mathfrak b_n=\frac{(n+1)^{(n+1)/2}}{2^n}.
+\]
+These constructions give lower bounds linear in $n$ for $\log D_n$,
+while the upper bound has leading term $\frac12 n\log n$.
+
+Taking $\ell=\lceil\log_{3/2}n\rceil$ and $k=\lfloor(n-\ell)/3\rfloor$
+in their formula for $\cf(T_{k,\ell}(K_3))$~\cite[v2, Theorem~1.3]{XZ}
+and adding at most two isolated vertices, we deduce
+$D_n\ge(8/9)3^{k-1}=3^{n/3-O(\log n)}$ for every sufficiently large $n$,
+since $k(2/3)^\ell\le1/3$ in~\cite[v2, Lemma~4.1, (4.2)]{XZ}.
+
+The towers $T_{k,1}(K_3)$ are instances of the cones studied by
+Tardif~\cite{Tardif}, and related towers already exhibit a small change
+in $\cf$ on adding one edge. For $k\ge3$, deleting the edge in the last
+layer of the $(k,2)$-tower of Bonamy et al.~\cite[Definition~2 and
+Theorem~5]{BHKS} leaves a triangle and permits a three-coloring by layer
+index modulo three, while restoring the edge raises $\cf$ by an amount
+exponentially small in $k$.
+
+There is also a simple way of prescribing the least multiplicity at
+cost three, at the expense of using many vertices. In the Kneser graph on
+the $w$-subsets of a $3w$-set, two vertices are adjacent if they are
+disjoint. A partition into three $w$-sets gives a triangle, and coloring
+each set by its elements attains cost three. The identity $\T(G)=w\pos$
+for this graph follows from the proof of Stahl's Theorem~9~\cite{Stahl},
+as made explicit in~\cite[Lemma~7.9.3]{GR} and~\cite[Theorem~2.4]{HX}.
+More precisely, every $(3t:t)$-coloring uses each star, the family of all
+sets through one element, exactly $t/w$ times.
+Indeed, the average class size equals the maximum size of an intersecting
+family, so the equality case of the Erd\H os--Ko--Rado theorem makes every
+class a star. The multiplicities of the stars centered at the elements of
+any $w$-set sum to $t$, and swapping one element shows that they are all
+equal. Two vertices meeting in one point therefore share $t/w$ colors, but
+the order $\binom{3w}{w}$ is exponential in $w$.
+
+The closest analogue is the theorem of Alon and V\~u~\cite[Theorem~3.5.1]{AV}
+that the largest degree of an indecomposable regular multihypergraph on
+$n$ points, one with no nonempty proper regular submultiset of edges on
+the same points, is $n^{(1/2+o(1))n}$. The color classes of an optimum of least multiplicity form
+such a multihypergraph, since a decomposition into two regular parts would
+express the optimal cost as a weighted average of two feasible costs and
+force both parts to be optimal. The converse need not hold, since a graph must
+allow a set as a color class whenever every pair of its elements occurs
+together in some allowed class.
+
+For example, the three pairs on three points form an indecomposable
+regular multihypergraph of degree two, since one pair leaves a point
+uncovered and two pairs cover their common point twice and the others
+once. On these three points a graph admitting all three pairs as
+color classes is edgeless, so the whole set is independent and the
+least optimal multiplicity is one. We must control the extra independent sets with little
+overhead, since even a construction taking $n/2$ points to $n$ vertices
+and preserving the degree as the multiplicity would give only
+$(1/4+o(1))n\log n$ in the logarithm of the multiplicity.
+
+For a different hypergraph parameter, Chung, F\"uredi, Garey and
+Graham~\cite[Example~3.3 and Theorem~4.1]{CFGG} gave rank-three examples on
+$2k$ vertices with fractional covering number $\tau^*$ of reduced denominator
+$2^{k-1}$ and proved that at each fixed rank the denominator is at most
+exponential in $\tau^*$.
+
+Our proof uses binary matrices with large entries in their inverses,
+as studied by Graham and Sloane~\cite{GS}. For $n$ a power of two,
+H\aa stad~\cite{Hastad} constructed threshold gates requiring integer
+weights of size $n^{n/2}2^{-O(n)}$, and Alon and V\~u~\cite{AV} developed
+the matrix construction for every order. Related applications concern
+facet coefficients of $0/1$-polytopes~\cite{Ziegler} and integer weights
+of exact threshold functions~\cite{BHPS}.
+
+For fractional coloring we need a system of linear relations in which the
+last variable is a large multiple of the first. The difficulty is to impose
+these relations on the colorings of a graph with few vertices beyond those
+expressing the individual rows.
+
+\Needspace{5\baselineskip}
+\paragraph{Proof overview.}
+In a $(3t:t)$-coloring a triangle partitions the palette into three sets of
+$t$ colors, and further vertices can impose conditions on subsets of one of
+these parts, say $B$. On each of $r$ axes a binary tree of equal splits
+assigns to every color of $B$ a word of bits recording its path down the
+tree. The $r$ words specify a position in a grid, with uniform marginals on
+the axes and room to choose the joint distribution.
+
+A \emph{rectangle} is a product of sets of positions, one set on each
+axis, and we use rectangles selecting half the words on each restricted
+axis. One new vertex can force such a rectangle to contain at
+least its uniform share of the colors of $B$ (\cref{sec:rect}). Almost all
+vertices of $H$ will be such tests, so spending a second vertex on each
+reverse inequality would halve the leading term $\frac12 n\log n$ in our
+lower bound. Instead, for the main family of tests we require the sum of
+the rectangle counts to equal the sum of their lower bounds, forcing
+equality throughout that family.
+
+The choice of rectangles is guided by the parity sums of the distribution
+of $B$ over the grid (\cref{sec:moments}). Each choice of
+bit positions on the axes gives one coordinate, the number of colors for
+which the selected bits have even sum minus the number for which they have
+odd sum. Since every rectangle count is a linear combination of these
+coordinates, we can try to make each test relate a new coordinate to the
+preceding ones.
+
+For this purpose we order the coordinates we wish to use and divide the list
+into groups. For each consecutive pair within a group, we adapt a
+perturbation of the parity signs due to Alon and V\~u~\cite[Section~2.1]{AV}
+to obtain a rectangle whose test links the two coordinates. Each of
+these tests restricts all $r$ axes, making the uniform count
+$t/2^r$, so for the set $I$ of colors in the rectangle we expand
+$2^r\abs I-t$ in parity coordinates. The earlier coordinate has coefficient close to one, the
+later one a small nonzero coefficient, and every other coordinate present
+either vanishes or comes earlier. Joining the groups gives a triangular system
+(\cref{sec:system}) that expresses every coordinate on the list as an
+integral multiple of the first, with multipliers growing rapidly along the
+list. A few grids of different sizes, joined in the same way, let us reach
+every sufficiently large order $n$.
+
+The key is to choose an order (\cref{sec:order}) that also lets us impose
+the condition on the sum of rectangle counts with few extra vertices. We
+arrange the consecutive pairs within each group in a bounded number of
+Cartesian products, each with one factor per axis. The number of these
+rectangles containing a given color is then a sum of products of counts on
+individual axes, one product for each part of the decomposition. A small
+Boolean circuit built from the same kinds of vertices computes this number
+for all colors at once, and a short sequence of averages adds it up over $B$
+(\cref{sec:sum}). Since no two tests are adjacent, the remaining
+vertices already give a small cover before we add the padding leaves.
+
+Finally, prescribing the last coordinate fixes the first at a small, known
+fraction of $t$ in absolute value. We use it to specify the size of a subset
+of $B$ and repeatedly halve that set until exactly $t/q$ colors remain, all
+forced to occur at both ends of the nonedge $uv$ (\cref{sec:pair}). We
+realize all the constraints simultaneously by inverting the change of basis,
+and in \cref{app:edge} we estimate the cost of forbidding the overlap.
+
+\begin{proof}[Proof of \cref{thm:max} from \cref{thm:pair}]
+We first derive both upper bounds from a basis of the covering linear
+program, then use $H$ for the lower bound on $M_n$ and $H+uv$ for that on
+$D_n$. Let
+$\mathsf{Inc}$ have as columns the indicators of the independent sets of $G$. A
+$(k:t)$-coloring assigns weight $1/t$ to each of its $k$ color classes,
+counting repetitions, so its cost is at least the minimum of $\sum_i x_i$
+subject to
+\[
+                \mathsf{Inc} x-z=\mathbf1,\qquad x,z\ge0.
+\]
+The singletons give cost $n$, and the feasible set of cost at most $n$ is
+compact, so we may choose an optimum with the fewest positive variables.
+Their columns in $(\mathsf{Inc},-\operatorname{Id}_n)$ are independent, since a
+dependence would allow a small move in either direction and hence have zero
+cost. Continuing in one direction until a positive variable vanished would
+then contradict our choice of optimum.
+
+Complete these columns to a basis with columns of $-\operatorname{Id}_n$ and let $t_0$
+be the absolute determinant of the basis. By Cramer's rule every $t_0x_i$ is
+an integer, so taking $t_0x_i$ copies of the $i$th independent set as colors
+and erasing any surplus at each vertex gives a coloring of multiplicity
+$t_0$ at the minimum cost. Thus the minimum is attained, its reduced
+denominator divides $t_0$, and if $\cf(G)=3$ then $\mu(G)\le t_0$. For every $G$ the same conversions identify $\mu(G)$ with the least
+common denominator attainable by the entries of an optimal vector $x$,
+that is, the smallest positive integer $t$ for which some such $tx$ is
+integral.
+
+We can bound $t_0$ more closely by applying the argument of Alon, Tuza
+and Voigt~\cite[Lemma~2.1]{ATV} to the binary matrix obtained by changing
+the signs of the negative unit columns. We border it with an initial row and column of ones
+and replace each entry $a$ of the old block by $1-2a$. Subtracting the first
+row from all the others shows that the absolute determinant is now $2^nt_0$,
+so Hadamard's inequality gives $t_0\le\mathfrak b_n$. Both maxima exist for
+$n\ge3$, since there are finitely many labeled graphs and we may add
+isolated vertices to a triangle.
+
+For the lower bounds take $H$ and $q$ from \cref{thm:pair} with $\eps$
+fixed. Then $\mu(H)=q$, and the forced overlap rules out cost three
+after insertion. Replacing the one common color at $v$ in a
+$(3q:q)$-coloring gives $\cf(H+uv)\le3+1/q$, so the reduced denominator
+$q_{\rm edge}$ of $\cf(H+uv)$ satisfies
+\[
+          1\le q_{\rm edge}\bigl(\cf(H+uv)-3\bigr)
+                 \le q_{\rm edge}/q,
+\]
+where the middle expression is a positive integer. This proves $q_{\rm edge}\ge q$
+and hence both lower bounds, independently of \cref{app:edge}.
+The limit \eqref{eq:limit} proved there further implies that the
+denominator of the new value satisfies
+$\liminf_{n\to\infty}q_{\rm edge}/q\ge3$. Combining the bounds and using $(1+1/n)^n\le\mathrm e$ gives, for an absolute constant
+$c_{\rm low}$ and either choice of $d(n)$ in \cref{thm:max}, the estimate
+\[
+ \tfrac12 n\log n-c_{\rm low}n\le\log d(n)
+ \le\tfrac12 n\log n-n+\tfrac12\bigl(\log(n+1)+\log\mathrm e\bigr).
+ \qedhere
+\]
+\end{proof}
+
+There is a corresponding lower bound on the number of bits needed to
+record a single weight in a fractional coloring. Gr\"otschel, Lov\'asz
+and Schrijver~\cite[pp.~195--196]{GLS} give an optimum with total weight
+one at each vertex and with at most $n\log n+O(\log n)$ bits in the
+denominator of each weight. For $H$ we can determine the smallest possible
+maximum denominator among all rational optimal covers, even when the
+loads are only required to be at least one. The endpoints $u$ and $v$
+each belong to a triangle, respectively the reference triangle and
+the last signal triangle in \cref{sec:pair}. On each triangle the
+loads sum to at least three and at most the total weight three,
+since an independent set meets the triangle at most once. Thus each
+endpoint has load exactly one, and clearing denominators by $t$ and
+trimming surplus memberships elsewhere preserves every color at $u,v$.
+
+By \cref{thm:pair} these vertices share exactly $t/q$ colors, so the
+weights of the independent sets containing both sum to $1/q$.
+Some positive weight is therefore at most $1/q$, so its reduced
+denominator is at least $q$ and requires at least
+$\log q\ge\tfrac12 n\log n-O(n)$ bits, within a factor of two of
+the cited bound in the leading term.
+The minimum of the largest denominator is exactly $q$, since the
+$(3q:q)$-coloring gives weights that are multiples of $1/q$.
+For an arbitrary graph the same conversion at multiplicity $t_0$ gives
+exact loads and denominators dividing $t_0\le\mathfrak b_n$, so the
+worst value of this minimum at order $n$ has logarithm
+$\tfrac12 n\log n-\Theta(n)$.
+
+We collect the notation for the construction in \cref{tab:notation}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$A,B,C$ & Reference triangle and its three sets of $t$ colors\\
+$X,W,X',Y,Z$ & Signal triangle $X,W,X'$ of value $U=X\cap B$, mirror $Y$, split vertex $Z$\\
+$r,h,V$ & Number of axes, bits per axis and volume $V=2^{rh}$ of a grid\\
+$m,\gamma$ & Sum of grid volumes with repetitions and $\gamma=\log\max V$\\
+$\omega,\kappa,h_0$ & Pairs inspected and marked per axis, and number of tail bits\\
+$d_h,g_h$ & Numbers of discarded tuples and of groups in a grid\\
+$N,s,b$ & Retained tuples and steps over all grids, and $b=\lceil\log(s+1)\rceil$\\
+$c_i,a_i$ & Parity sum of tuple $i$ and its multiplier in $c_i=a_i c_1$\\
+$I(\mask_i),I_i^*$ & Ordinary intersection and rectangle tested at a step ending at $i$\\
+$\nu(x)$ & Number of step rectangles containing color $x$, with repetitions\\
+$\bitset_j,\avgset_j$ & Set for bit $j$ of $\nu$ and set storing the average after $j$ bits\\
+$\sigma,R,\Pi_j$ & Sign of $a_N$, number of final halvings and set after $j$ halvings\\
+$\hmin,\hmax,\reserve$ & Height cutoffs and reserve for each of three contributions to the order\\
+$\rho,e_h$ & Base $\rho=2^r$ and digit for height $h$\\
+$T,W^{(p)}$ & Test vertex and the vertex $W$ of its threshold signal of size $t/2^p$\\
+$q,\nctrl$ & Least optimal multiplicity and number of vertices in the cover\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the graph pair, also used in \cref{app:edge}.}\label{tab:notation}
+\end{table}
+
+\crefformat{method}{#2``\nameref*{sec:method}''#3}
+The results were obtained with an autonomous AI research system, as
+described in the closing section, \cref{sec:method}.
+
+\section{Sets of colors and rectangle tests}\label{sec:sets}
+
+We begin the construction of $H$ by showing how edges can impose conditions
+on subsets of the palette in a coloring of cost three. Each operation has to
+enforce the desired condition while allowing any simultaneous solution of
+the conditions to extend to a coloring.
+
+\subsection{Representing a subset}\label{sec:signal}
+
+All comparisons use a single reference triangle
+$A,B,C$, and we use the same letter throughout for a vertex and its color set.
+In a $(3t:t)$-coloring these three $t$-sets partition the palette, so we can
+represent a subset of $B$ by the colors that another vertex shares with $B$.
+For this purpose we take a second triangle $X,W,X'$, called a \emph{signal},
+with edges $XA,WB,X'C$ to the reference triangle, as in \cref{fig:sets}(a).
+
+Since each color is eligible at two vertices of the signal and must occur at
+exactly one, the \emph{value} $U=X\cap B$ and the sets $U^C=W\cap C$,
+$U^A=X'\cap A$ determine the entire triangle by
+\begin{equation}\label{eq:signal}
+ X=U\cup(C\setminus U^C),\quad W=U^C\cup(A\setminus U^A),\quad
+ X'=U^A\cup(B\setminus U).
+\end{equation}
+Counting at $X$ and $W$ gives $\abs U=\abs{U^C}=\abs{U^A}$, so we can
+compare sizes in $C$ even when the sets we are comparing overlap in $B$.
+When we need a vertex sharing $U$ with $X$ and taking its other colors from
+$A$, we join a \emph{mirror} $Y$ to the adjacent vertices $C,X'$. These
+three vertices form a triangle, so $Y$ must receive precisely the $t$
+colors omitted by $C$ and $X'$, namely those in $U\cup(A\setminus U^A)$.
+
+Conversely, we can realize any list of subsets $U_i\subseteq B$ by choosing
+$U_i^C,U_i^A$ to be initial segments of length $\abs{U_i}$ in fixed orders
+of $C,A$. Each edge in \cref{tab:comparisons} imposes the indicated condition,
+and the initial segments satisfy all these edges whenever the corresponding
+conditions hold.
+\begin{table}[htbp]
+\centering
+$\begin{array}{c@{\qquad}l@{\qquad}l}
+\toprule
+ \text{Edge}&\text{Condition}&\text{Reason}\\
+\midrule
+ X_iX'_j & U_i\subseteq U_j & \text{only the portions in } B\text{ can meet}\\
+ W_iX_j  & \abs{U_i}\le\abs{U_j} & \text{the edge requires } U_i^C\subseteq U_j^C\\
+ X_iY_j  & U_i\cap U_j=\varnothing & \text{only the portions in } B\text{ can meet}\\
+ X_iB    & U_i=\varnothing & U_i=X_i\cap B\\
+\bottomrule
+\end{array}$
+\caption{Conditions on two signals imposed by a single edge. The last row
+uses the reference vertex $B$.}\label{tab:comparisons}
+\end{table}
+
+Each new signal has its own vertices, even when two values happen to
+agree, although we reuse inputs freely and suppress repeated edges. For the
+signal representing $B$ itself we can use the reference triangle in the
+order $(X,W,X')=(B,C,A)$ provided that it occurs only as a parent in the
+next operation.
+
+We make two children form a \emph{split} $U_o=U_i\sqcup U_j$ of a parent
+by adding one vertex $Z$ and the six edges shown in \cref{fig:sets}(b), namely
+\[
+     X_iX'_o,\quad X_jX'_o,\quad X_iY_j,\quad X_iZ,\quad Y_jZ,\quad ZX_o.
+\]
+The first three edges put the children disjointly inside the parent, while
+the triangle $X_i,Y_j,Z$ puts every color of $U_o$ on $X_i$ or $Y_j$ because
+$Z$ avoids $X_o$. For the converse, the split determines the remaining
+colors for $Z$ by
+\[
+               Z=(B\setminus(U_i\cup U_j))\cup U_j^A\cup U_i^C,
+\]
+which avoids $X_o$ because the initial segments give $U_i^C\subseteq U_o^C$.
+We always use $X_i$ for the first child and $Y_j$ for the second, adding the
+two comparisons $W_iX_j,W_jX_i$ when we require an equal split.
+
+\begin{figure}[htbp]
+\centering
+\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(425,119)(-7,-21)
+\newcommand{\vertpt}[2]{\put(#1,#2){\makebox(0,0){$\bullet$}}}
+\newcommand{\vertname}[3]{\put(#1,#2){\makebox(0,0){$#3$}}}
+\newcommand{\segment}[4]{\put(#1,#2){\rotatebox{#3}{\rule[-.22pt]{#4pt}{.44pt}}}}
+% Reference triangle, signal triangle and mirror
+\segment{0}{4}{53.80679}{101.60709}
+\segment{0}{4}{0}{120}
+\segment{60}{86}{-53.80679}{101.60709}
+\segment{38}{26}{53.74616}{37.20215}
+\segment{38}{26}{0}{44}
+\segment{60}{56}{-53.74616}{37.20215}
+\segment{60}{86}{-90}{30}
+\segment{0}{4}{30.06858}{43.909}
+\segment{82}{26}{-30.06858}{43.909}
+\segment{78}{13}{72.89727}{13.60147}
+\segment{78}{13}{-12.09476}{42.95346}
+\vertpt{60}{86}\vertname{60}{94}{A}
+\vertpt{0}{4}\vertname{-6}{0}{B}
+\vertpt{120}{4}\vertname{126}{0}{C}
+\vertpt{60}{56}\vertname{60}{46}{X}
+\vertpt{38}{26}\vertname{30}{31}{W}
+\vertpt{82}{26}\vertname{91}{31}{X'}
+\vertpt{78}{13}\vertname{69}{13}{Y}
+\put(60,-17){\makebox(0,0){(a) Signal and mirror}}
+% Split edges
+\segment{167}{44}{43.60282}{58}
+\segment{209}{84}{-43.60282}{58}
+\segment{167}{44}{0}{42}
+\segment{167}{44}{-62.30053}{45.17743}
+\segment{188}{4}{62.30053}{45.17743}
+\segment{188}{4}{0}{63}
+\vertpt{209}{84}\vertname{209}{94}{X'_o}
+\vertpt{167}{44}\vertname{157}{44}{X_i}
+\vertpt{251}{44}\vertname{261}{44}{X_j}
+\vertpt{209}{44}\vertname{219}{44}{Y_j}
+\vertpt{188}{4}\vertname{188}{-4}{Z}
+\vertpt{251}{4}\vertname{261}{4}{X_o}
+\put(209,-17){\makebox(0,0){(b) Split}}
+% Neighbors of a test
+\segment{317}{84}{-45}{56.56854}
+\segment{357}{44}{45}{56.56854}
+\segment{303}{4}{36.52886}{67.20119}
+\segment{339}{4}{65.77225}{43.86342}
+\segment{357}{44}{-36.52886}{67.20119}
+\vertpt{317}{84}\vertname{317}{93}{A}
+\vertpt{397}{84}\vertname{397}{94}{W^{(p)}}
+\vertpt{357}{44}\vertname{369}{45}{T}
+\vertpt{303}{4}\vertname{303}{-4}{Y_1}
+\vertpt{339}{4}\vertname{339}{-4}{Y_2}
+\vertpt{411}{4}\vertname{411}{-4}{Y_{n_{\rm exc}}}
+\vertname{375}{4}{\cdots}
+\put(357,-17){\makebox(0,0){(c) Rectangle test}}
+\end{picture}
+\caption{The reference triangle $ABC$ and one signal, the six edges
+imposing $U_o=U_i\sqcup U_j$, and a test $T$ joined to $A$, the threshold
+vertex $W^{(p)}$ and the mirrors of the $n_{\rm exc}=p2^{h-1}$ excluded parts.
+Panels (b) and (c) show only the added edges. An equal split also requires
+$W_iX_j$ and $W_jX_i$.}
+\label{fig:sets}
+\end{figure}
+
+With these operations we can realize a Boolean circuit on the membership
+bits of sets using a bounded number of vertices and edges per gate. A split
+of $B$ gives complementation, and to intersect two sets we split the first
+into a child contained in the second and a child disjoint from it. These
+operations give NOT and two-input AND, while two inclusions give a copy of a
+set and complementing an imposed empty signal gives a fresh signal for $B$.
+
+For arithmetic on sizes we want to add even the sizes of sets that overlap,
+provided their sum is at most $t$. We therefore split a fresh parent into
+two fresh children, comparing each child in both directions directly with
+its input to copy the size. The children can occupy consecutive portions of
+$B$ even when the inputs coincide, and we can average two sizes by halving
+each separately before adding.
+
+A dyadic size prescription $at/2^j$ with $j\ge1$ and $0\le a<2^j$ uses
+pieces of sizes $t/2,\ldots,t/2^j$ by successive equal splits. We add the
+sizes selected by the binary expansion of $a/2^j$ and compare the result in
+both directions with the given signal, using an empty signal for the empty
+sum. This takes $O(j)$ vertices and edges and is feasible when $2^j\mid t$,
+a divisibility condition we check along with the others in
+\cref{sec:realize}.
+
+\subsection{One vertex for a rectangle}\label{sec:rect}
+
+We can now superimpose several partitions of $B$ by giving each color
+a position in a grid with $r\ge2$ axes. On each axis a
+binary tree of equal splits partitions $B$ into $2^h$ parts indexed by
+$h$-bit words, giving each $x\in B$ a position $\mathbf
+z(x)=(z_1(x),\ldots,z_r(x))$ among $V=2^{rh}$ cells. The trees and the
+mirrors of their final parts use $O_r(2^h)$ vertices and edges, prescribing
+uniform marginal counts on the axes while leaving the joint counts free
+subject to these marginals. When several grids use the same set $B$, each
+grid has its own partitions and hence its own distribution of colors.
+
+The rectangles we test restrict the positions on a nonempty set $J$ of axes,
+leaving all positions on the other axes available. On each $\alpha\in J$ we
+select half the words by a balanced sign function $f_\alpha$, taking the
+value $1$ on the selected words and $-1$ elsewhere. The resulting rectangle
+occupies a fraction $2^{-p}$ of the grid for $p=\abs J$, and we denote its
+set of colors by
+\[
+ I=\{x\in B:f_\alpha(z_\alpha(x))=1\text{ for every }\alpha\in J\}.
+\]
+
+\Needspace{10\baselineskip}
+All rectangles with the same $p$ on all grids share one threshold signal
+$U^{(p)}$ of prescribed size $t/2^p$. The \emph{test} in \cref{fig:sets}(c)
+consists of a single vertex $T$ joined to $A$, to the vertex $W^{(p)}$ of
+this signal and to the mirror of
+every part excluded by a chosen sign. The available colors are precisely
+those in $I$ together with the $t-t/2^p$ colors of $C$ missing from $W^{(p)}$, so
+the test can receive its $t$ colors if and only if
+\begin{equation}\label{eq:rect}
+                            \abs I\ge t/2^p.
+\end{equation}
+Since we put no edges between tests, all these inequalities can be imposed
+at once, at a cost of one vertex per rectangle.
+
+When we need $I$ itself as a signal, we split $B$ in two on each selected
+axis and use inclusions to put each of its $2^h$ parts on the side given by
+its sign. The parts cover $B$, so membership in the positive side evaluates
+the sign and intersecting these sides gives $I$ with $O_r(1)$ vertices and
+$O_r(2^h)$ edges. The same lookup on one axis reads any Boolean function of
+the index, whether or not it is balanced.
+
+\subsection{Parity coordinates}\label{sec:moments}
+
+The rectangle counts become linear forms when we express the distribution
+on a grid in terms of the parities of subsets of its bits. On one axis we
+select the bits of an $h$-bit word $y$ by a \emph{mask}
+$S\subseteq\{1,\ldots,h\}$ and read their parity by the Walsh character
+$w_S(y)=(-1)^{\sum_{j\in S} y_j}$. For $S\ne\varnothing$ this sign is
+balanced, since flipping any one selected bit pairs the positive words with
+the negative ones. For a tuple $\mask=(S_1,\ldots,S_r)$ of masks we define
+its character, parity coordinate and weight by
+\[
+ w_{\mask}(\mathbf z)=\prod_{\alpha=1}^r w_{S_\alpha}(z_\alpha),\qquad
+ c_{\mask}=\sum_{x\in B} w_{\mask}(\mathbf z(x)),\qquad
+ \wt(\mask)=\sum_{\alpha=1}^r\abs{S_\alpha}.
+\]
+We call the axes with nonempty masks the support of the tuple, so that the
+only tuple with empty support has coordinate $t$.
+
+The indicator of a rectangle is the product of the factors
+$(1+f_\alpha)/2$ on its restricted axes, so multiplying the excess
+$\abs I-t/2^p$ by $2^p$ gives the scaled slack
+\begin{equation}\label{eq:slack}
+  2^p\abs I-t=\sum_{x\in B}
+    \left(\prod_{\alpha\in J}(1+f_\alpha(z_\alpha(x)))-1\right).
+\end{equation}
+Uniform marginals need not make products of signs average to zero, since on
+three axes, for example, we could have $z_1(x)=z_2(x)$ for all $x\in B$ and
+hence $c_{(S,S,\varnothing)}=t$ even for nonempty $S$.
+
+We shall discard some tuples, including every tuple missing an axis, and use
+tests to make all the discarded nonconstant coordinates vanish. For each
+discarded tuple of nonempty support we make two tests on its support, using
+its Walsh signs and then reversing the first of them. Consider these
+tuples in order of increasing support size and expand both tests by
+\eqref{eq:slack}. All terms on proper nonempty subsets of the support have
+already vanished by induction, leaving $c_{\mask}\ge0$ and $-c_{\mask}\ge0$,
+and conversely the vanishing of the coordinates makes both tests tight.
+
+If $I(\mask)$ denotes the ordinary intersection of the positive Walsh signs
+of a retained tuple, only the term on all $r$ axes survives in the expansion
+of the scaled slack, giving
+\begin{equation}\label{eq:read}
+                  2^r\abs{I(\mask)}=t+c_{\mask}.
+\end{equation}
+Reversing the first sign replaces $c_{\mask}$ by $-c_{\mask}$, so we can
+read either a coordinate or its negative from the size of one intersection.
+Requiring the ordinary intersection to have its uniform size would set
+this coordinate to zero, so to relate two coordinates we shall perturb
+the signs.
+
+Since integrality at intermediate steps will matter later, the following
+statement counts the signals for intermediate sets as well as those for
+the sets we started with.
+
+\begin{lemma}[Simulation]\label[lemma]{lem:simulate}
+Fix a $t$-set $B$ and a finite system of conditions on subsets of $B$
+using inclusions, disjointness, emptiness, size comparisons, splits and
+rectangle tests \eqref{eq:rect}. Expand all derived operations, including
+the partitions and the threshold sizes, into these conditions as above.
+If the system uses $n_{\rm sig}$ signals besides the reference triangle,
+$n_{\rm mir}$ mirrors, $n_{\rm spl}$ splits and $n_{\rm test}$ tests, the
+graph on $3+3n_{\rm sig}+n_{\rm mir}+n_{\rm spl}+n_{\rm test}$ vertices
+realizes precisely its solutions. In other words, an assignment of subsets to all
+signals extends to a $(3t:t)$-coloring if and only if it satisfies every
+condition.
+\end{lemma}
+
+\begin{proof}
+The triangle identities \eqref{eq:signal}, the comparison edges and the
+count of available colors at a test give necessity, including the split
+condition by the triangle $X_i,Y_j,Z$. Conversely, use one order each on
+$A$ and $C$ for all the initial segments, including those of every
+intermediate signal. The resulting choices for the mirrors and split
+vertices satisfy all their incident edges to signals, and each test can
+now choose any $t$ available colors independently of the other tests.
+The vertex count follows since all comparison conditions use only existing
+vertices once the specified mirrors are present.
+\end{proof}
+
+\section{Ordering the masks}\label{sec:order}
+
+We want a step from $\old=(P_1,\ldots,P_r)$ to $\new=(Q_1,\ldots,Q_r)$ to
+increase the absolute value of the coordinate by a factor of at least
+$2^{\wt(\new)-2r-1}$. Since each bit is present in half the tuples of a
+grid, the average weight is $\frac12\log V$ and we can hope to gain almost
+$\frac12 V\log V$ in the logarithm by using nearly every tuple.
+
+The perturbation of the Walsh sign on each axis $\alpha$ will give a
+large coefficient at $P_\alpha$ and a small nonzero one at $Q_\alpha$. The product of the perturbed signs also involves tuples
+that take some axes from $\old$ and the others from $\new$. Any such mixed
+tuple that we retain must precede both endpoints, so that its coordinate is
+still small. At the same time, we must be able to count the tested
+rectangles containing a given color without inspecting the steps one by one.
+
+The ordering problem has a useful solution in terms of the incidence word
+of each mask, whose ones record the selected bit positions. We mark disjoint
+pairs of types $01$ and $10$, give them orientations zero and one,
+respectively, and number them from left to right on each axis. Reading the $r$ orientations together at each
+rank, we find the first rank where they all agree, then change their common
+value in a step while preserving all preceding ranks. On two axes, for example, the orientation vector $00$ means that both
+marked pairs are $01$, and mixing the vectors $00$ and $11$ gives $01$
+or $10$, destroying agreement at that rank. If the mixed tuple still has a rank of first agreement,
+it exceeds the rank of first agreement at either endpoint. We order these
+ranks from largest to smallest so that every retained mixture precedes
+both endpoints.
+
+What makes this ordering useful for counting is the freedom it leaves
+after the first unanimous rank. We can arrange the steps in Cartesian
+products of sets of directed pairs and count within each product by
+multiplying $r$ separate counts.
+
+\Needspace{22\baselineskip}
+\begin{lemma}\label[lemma]{lem:order}
+Fix $r\ge2$ and let $h$ be sufficiently large in terms of $r$. Of the
+$V=2^{rh}$ tuples we can discard $d_h\le (r+1)V/h^3$, including all those
+missing an axis, and arrange the rest in an ordered list of $g_h=h^{O_r(1)}$
+groups, each itself ordered. The steps $(\old,\new)$, that is, consecutive
+tuples within a group, have the following properties.
+\begin{enumerate}
+\item\label{it:swap}
+On every axis $\alpha$ the two masks exchange one or two bits and have
+enough common bits that
+\[
+  1\le \abs{P_\alpha\setminus Q_\alpha}
+    =\abs{Q_\alpha\setminus P_\alpha}\le2,\qquad
+        2^{-\abs{P_\alpha\cap Q_\alpha}}\le 1/(4r).
+\]
+\item\label{it:early}
+If we choose $P_\alpha$ or $Q_\alpha$ on each axis and then delete any
+subset of their common bits, every resulting tuple other than $\old$ and
+$\new$ is discarded or belongs to an earlier group.
+\item\label{it:products}
+Within a group the directed steps form a disjoint union of at most
+$2^{r+1}-1$ Cartesian products $\prod_{\alpha=1}^r F_\alpha$, where each
+$F_\alpha$ contains at most $2^h$ ordered mask pairs on axis $\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first partition the surviving tuples according to their marked pairs,
+then order each group by a reflected Gray code and finally read off the
+product structure of its directed steps.
+
+\smallskip
+\noindent\emph{The groups.}
+A logarithmic number of marked pairs makes agreement likely while keeping
+the number of groups polynomial in $h$. More precisely, take
+\[
+ \kappa=\lceil3\cdot 2^{r-1}\log h\rceil,\qquad
+ \omega=8\kappa,\qquad h_0=h-2\omega,
+\]
+with $h$ large enough that $h_0\ge0$ and $2^{\kappa-2}\ge4r$. In each mask
+we inspect the first $\omega$ disjoint consecutive pairs of bits, starting
+at the left, and mark the first $\kappa$ of type $01$ or $10$, so equal
+ranks on different axes need not occupy the same positions.
+
+If any axis has fewer than $\kappa$ eligible pairs we discard the tuple,
+which in particular removes every tuple missing an axis. For a uniform mask
+the number $\psi$ of eligible pairs has binomial distribution with
+parameters $\omega,1/2$, so
+\[
+ \Pr[\psi<\kappa]\le 2^\kappa\E 2^{-\psi}
+  =2^\kappa(3/4)^\omega\le 2^{-\kappa}\le h^{-3},
+\]
+where the expectation factors over the $\omega$ inspected pairs because
+their bits are independent, and the penultimate inequality uses
+$2(3/4)^8<1/2$. Each remaining mask
+has weight at least $\kappa$, since every marked pair contains one selected
+bit.
+
+We sort the remaining masks on each axis by the inspected bits, with
+the marked pairs replaced by a common symbol, and by the weight $\tau$
+of the $h_0$ uninspected bits. Changing a marked orientation preserves eligibility,
+so the resulting family consists of $2^\kappa\binom{h_0}{\tau}$ masks of the
+same weight. We can record a family by its tail weight and the inspected
+bits with all marked orientations set to zero, giving at most
+$(h+1)2^{2\omega}$ families.
+
+Within a product of families the $\kappa$ orientation vectors are
+independent and uniform on $\{0,1\}^r$, so discarding tuples with no
+unanimous vector removes a proportion
+\[
+ (1-2^{1-r})^\kappa\le 2^{-\kappa 2^{1-r}}\le h^{-3}
+\]
+of each product, since $1-x\le 2^{-x}$ for $0\le x\le1$. Together with the
+union bound over the $r$ axes in the first discard, this proves the estimate
+for $d_h$.
+
+We order the family products by increasing total weight, breaking ties
+arbitrarily, and within each product take the rank $j$ of first unanimity in
+\emph{decreasing} order. For a given $j$ each fixed prefix of $j-1$
+nonunanimous vectors defines one group, so taking these prefixes in any
+order gives
+\begin{equation}\label{eq:groups}
+ g_h\le\bigl((h+1)2^{2\omega}\bigr)^r
+            \sum_{j=1}^\kappa (2^r-2)^{j-1}=h^{O_r(1)},
+\end{equation}
+since $\kappa,\omega=O_r(\log h)$.
+
+\smallskip
+\noindent\emph{The order within a group.}
+Once the family product, rank $j$ and prefix are fixed, we have to choose a
+common orientation at $j$ and, on each axis, the free orientations after $j$
+and a tail of prescribed weight. We temporarily omit the common orientation
+so that we can list the choices on each axis independently.
+
+For the free orientations we use the reflected binary list, obtained from
+the empty word by repeatedly taking two copies of the preceding list,
+reversing the second and prefixing their words by zero and one respectively.
+Each word occurs once, and consecutive words differ in one bit because the
+two copies have the same suffix at the join.
+
+For tails of weight $\tau$ we use the same recursion with suffix weights
+$\tau$ in the zero branch and $\tau-1$ in the one branch, omitting empty
+branches. Induction on $h_0$ shows that successive words exchange a zero
+and a one, with nothing to prove for the singleton lists of weights zero
+and $h_0$. When $\tau>0$ the first and last words are
+\[
+                    0^{h_0-\tau}1^{\tau},\qquad 1\,0^{h_0-\tau}1^{\tau-1},
+\]
+as one sees from the first words of the nonempty branches before reversal.
+For $1\le\tau<h_0$ the suffixes at the join are the last words of weights
+$\tau,\tau-1$ on $h_0-1$ bits. When $\tau=1$ these are $10^{h_0-2}$ and
+$0^{h_0-1}$, and when $\tau>1$ the same formula again shows that they differ
+at just one position. Together with the change of leading bit this gives the
+required exchange at the join, completing the induction.
+
+Our rule for combining two lists runs the inner list forward at even
+outer indices and backward at odd ones, starting at zero so that the inner
+endpoint stays fixed at every crossing. On each axis we combine the free orientations with
+the tail in this way, then combine the $r$ axis lists recursively with the
+first axis outermost. For each entry of the resulting list we now insert at
+rank $j$ first the all-zero and then the all-one vector, giving two tuples
+per entry and listing the entire group without repetition.
+
+Every step swaps the marked pair at rank $j$ on every axis, and at a
+crossing between entries just one axis also changes a later orientation or
+exchanges two tail bits. Since each mask has at least $\kappa$ selected
+bits, the intersection has size at least $\kappa-2$ and part~\ref{it:swap}
+follows. A mixed tuple stays in the same family product with the same prefix
+but loses unanimity at $j$, so if retained it belongs to an earlier group.
+Any strict deletion decreases total weight even if it changes the markers,
+proving the remaining case of part~\ref{it:early}.
+
+\smallskip
+\noindent\emph{The directed products.}
+The steps within entries form one product, since on each axis we take all
+equal pairs of list elements and insert orientation zero in the old mask and
+one in the new. If we omit rank $j$ at a crossing, only one axis, say
+$\beta$, changes, and we use indices in the forward lists even when we
+traverse them backward.
+
+Once we fix the index parities on the axes before $\beta$ and the parity of
+the smaller of the adjacent indices $i,i+1$ on $\beta$, we can choose pairs
+independently on the axes according to \cref{tab:axes}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}c p{0.74\linewidth}@{}}
+\toprule
+Axis & Ordered pairs of list elements\\
+\midrule
+$\alpha<\beta$ & All equal pairs of the prescribed index parity on this axis.\\
+$\alpha=\beta$ & All pairs at indices $(i,i+1)$ of the prescribed smaller-index
+parity, reversed if the sum of the preceding parities is odd.\\
+$\alpha>\beta$ & The equal pair at coordinate $\alpha$ of the last point of
+the forward suffix traversal if $i$ is even, and of its first point if $i$ is odd.\\
+\bottomrule
+\end{tabular}
+\caption{Factors for a crossing on axis $\beta$ before the common
+orientation at rank $j$ is reinserted.}\label{tab:axes}
+\end{table}
+
+Each odd index reverses the entire remaining traversal, so induction on
+the prefix length shows that the sum of the preceding parities determines
+the direction on axis $\beta$. In the forward
+traversal the inner lists at $i$ and $i+1$ meet at the last suffix point for
+even $i$ and the first for odd $i$. Reversing the traversal interchanges the
+entries at the crossing and preserves that meeting point, so every choice
+from the product gives a crossing.
+
+Conversely, the unequal indices identify $\beta$ and their minimum gives
+$i$, while the preceding indices determine the remaining parities, so the
+products are disjoint. The description also covers the end cases, since an
+empty suffix has one point and a singleton axis admits no crossing.
+
+At a crossing we always leave an entry at its second tuple and enter the
+next at its first. We must therefore insert orientation \emph{one in the old
+mask and zero in the new} on every axis, even on an axis traversed backward.
+The last crossing in \cref{tab:walk} illustrates this distinction for
+two axes, with the second index decreasing from one to zero. With three
+lists of length two, the crossing $111\to101$ reverses the second axis but
+keeps the third index at one, the last point of the forward suffix.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+List indices & Rank $j$ within the entry & Next crossing & Changing axis\\
+\midrule
+$00$ & $00\to11$ & $(00,11)\to(01,00)$ & second, forward\\
+$01$ & $00\to11$ & $(01,11)\to(11,00)$ & first, forward\\
+$11$ & $00\to11$ & $(11,11)\to(10,00)$ & second, backward\\
+$10$ & $00\to11$ & none & none\\
+\bottomrule
+\end{tabular}
+\caption{The traversal for $r=2$ with two choices on each axis.
+Each pair in the third column records the two list indices followed by
+the two orientations at rank $j$. The four within-entry steps form one
+product, and each crossing here forms a singleton product.}
+\label{tab:walk}
+\end{table}
+
+With two lists of length four, the crossings on the second axis with
+both prescribed parities even form the product
+$\{(0,0),(2,2)\}\times\{(0,1),(2,3)\}$ before reinserting rank $j$.
+These four crossings can thus be counted by considering only two pairs
+on each axis.
+
+Omitting empty products, we obtain at most $1+\sum_{\beta=1}^r
+2^\beta=2^{r+1}-1$ products, since a crossing on $\beta$ requires us to
+prescribe $\beta$ parities. For a fixed common orientation each axis list
+embeds in the $2^h$ masks and each element starts at most one pair per
+product, proving part~\ref{it:products}. The corresponding Lean
+declaration is \code{raw\_group} in \cref{app:lean}.
+\end{proof}
+
+\section{A triangular system}\label{sec:system}
+
+We now choose the rectangles that make the last coordinate a large integral
+multiple of the first when every step test is tight. For a step from $\old$
+to $\new$ we seek a ratio of old to new coefficients of order
+$2^{\wt(\new)}$ in absolute value, with constants depending only on $r$.
+
+\subsection{Perturbing the signs}
+
+It suffices to describe the perturbation on a single axis, where the step
+replaces a mask $P$ by a mask $Q$. Their common bits $\Lambda=P\cap Q$ are
+numerous, so the condition that these bits all be zero selects only a small
+fraction $\eta=2^{-\abs\Lambda}$ of the words. Reversing $w_P$ on the
+selected words where $w_P=w_Q$, or equivalently $w_{P\triangle Q}=1$,
+introduces $w_Q$ with the small coefficient we need.
+
+Since the two conditions have indicators
+$\eta\prod_{j\in\Lambda}(1+w_{\{j\}})$ and $(1+w_{P\triangle Q})/2$, we
+obtain the perturbed sign by subtracting twice their product times $w_P$
+from $w_P$. Using $w_Sw_{S'}=w_{S\triangle S'}$ to expand this expression in
+characters of the endpoints and masks obtained by deleting common bits gives
+\begin{equation}\label{eq:perturb}
+ f_{P,Q}=w_P-\eta\sum_{S\subseteq\Lambda}
+                         (w_{P\setminus S}+w_{Q\setminus S}).
+\end{equation}
+For masks differing by one exchange this is the negative of the
+corresponding row of Alon and V\~u~\cite[Section~2.1]{AV}, and the same
+formula works for two exchanges. The masks in the sum are nonempty and
+distinct, since each retains the bits belonging to just its own endpoint and
+the deleted subset can be recovered. It follows that $f_{P,Q}$ is balanced
+and that the absolute values of its coefficients sum to
+$1-\eta+(2\cdot2^{\abs\Lambda}-1)\eta=3-2\eta$.
+
+For every step $(\old,\new)$ in the order of \cref{lem:order} we make one
+test using these perturbed signs on all $r$ axes. After the discard tests,
+every term on fewer than $r$ axes in the expansion of the scaled slack
+\eqref{eq:slack} sums to zero, leaving the full product with coefficients at
+$\old$ and $\new$ respectively
+\begin{equation}\label{eq:pivots}
+ \prod_{\alpha=1}^r(1-\eta_\alpha),\qquad
+ (-1)^r\prod_{\alpha=1}^r\eta_\alpha,\qquad
+ \eta_\alpha=2^{-\abs{P_\alpha\cap Q_\alpha}}.
+\end{equation}
+Every other coefficient has absolute value at most $\max_\alpha\eta_\alpha$,
+since at least one factor has this bound and the others are at most one in
+absolute value. By \cref{lem:order}, part~\ref{it:early}, every such term
+involves a tuple that is discarded or belongs to an earlier group.
+
+The apparent denominators disappear when we solve for the new
+coordinate, since dividing the sign on axis $\alpha$ by $\eta_\alpha$
+gives coefficient
+$2^{\abs{P_\alpha\cap Q_\alpha}}-1$ at $P_\alpha$ and $-1$ at every other
+mask present. Multiplying the full product by $\prod_\alpha\eta_\alpha^{-1}$
+therefore makes all coefficients integral and the coefficient at $\new$
+equal to $\pm1$.
+
+\subsection{Joining the groups}\label{sec:joins}
+
+Doubling the coordinate at each boundary lets us carry the growth from
+one group into the next, even across different grids. We begin with a
+nonempty finite list of grids whose heights $h$ are large
+enough for \cref{lem:order}, $g_h\le V/h^2$ and $h\ge r(r+2)$, as permitted
+by the group count \eqref{eq:groups}. We use all the discard and step tests
+and concatenate the ordered groups in grid order, keeping track of the grid
+of origin of each tuple. Write $\mask_1,\ldots,\mask_N$ for the resulting
+list of retained tuples and $c_1,\ldots,c_N$ for their parity coordinates.
+
+For a step $\mask_{i-1}\to\mask_i$ let $I_i^*$ be the intersection given by
+the perturbed signs \eqref{eq:perturb}, which generally differs from the
+ordinary intersection $I(\mask_i)$. Expanding the scaled slack as in
+\eqref{eq:slack} gives
+\begin{equation}\label{eq:row}
+              2^r\abs{I_i^*}-t=\sum_{j\le i}L_{ij}c_j,
+\end{equation}
+where $L_{ij}$ is the coefficient of $w_{\mask_j}$ in the product of the
+perturbed signs before we clear denominators. In a step row $L_{ij}=0$
+for tuples from different grids, since the step involves only one grid. In particular,
+$L_{i,i-1}$ and $L_{ii}$ are the old and new coefficients in
+\eqref{eq:pivots}, and the step test requires the sum in \eqref{eq:row} to be
+nonnegative.
+
+When $i>1$ starts a new group, we have no step and use the ordinary
+intersections from \eqref{eq:read} to require
+\begin{equation}\label{eq:join}
+ \abs{I(\mask_i)}+t/2^r=2\abs{I(\mask_{i-1})},
+ \qquad\text{or equivalently}\qquad c_i=2c_{i-1}.
+\end{equation}
+The threshold signal of size $t/2^r$, two additions and a pair of
+comparisons between the sums impose this equality. In every such row of
+$L$ we use the coefficients of $c_i-2c_{i-1}$, even when the join
+crosses grids. A single condition at the last tuple fixes the scale of the
+solution, since by \eqref{eq:read} we may prescribe
+\begin{equation}\label{eq:terminal}
+ \abs{I(\mask_N)}=5t/2^{r+2},
+ \qquad\text{or equivalently}\qquad c_N=t/4.
+\end{equation}
+
+If every step test is tight, the rows $\sum_{j\le i}L_{ij}c_j=0$ for $2\le
+i\le N$ determine all the coordinates from the first. Starting with $a_1=1$,
+we define the successive multipliers by
+\[
+             a_i=-\frac{\sum_{j<i}L_{ij}a_j}{L_{ii}}
+                     \qquad (2\le i\le N),
+\]
+so $c_i=a_i c_1$ and each $a_i$ is integral, since after scaling the
+coefficient of the new variable is $\pm1$. For example, when $r=2$ and the
+first two tuples form a step, the coefficients in \eqref{eq:pivots} give
+$a_2=-(\eta_1^{-1}-1)(\eta_2^{-1}-1)$. The terminal condition
+\eqref{eq:terminal} requires $a_N\ne0$, and it is here that the bound
+$\eta_\alpha\le1/(4r)$ for large $h$ is essential.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label[lemma]{lem:growth}
+For each $2\le i\le N$ the multipliers determined by the triangular system
+satisfy both of the inequalities
+\begin{equation}\label{eq:double}
+ \abs{L_{ii}a_i}\ge\tfrac12\abs{a_{i-1}},\qquad
+ \abs{a_i}\ge 2\abs{a_{i-1}}.
+\end{equation}
+Writing $m=\sum V$ for the sum of the grid volumes, with repetitions, we
+have
+\begin{equation}\label{eq:growth}
+             \log\abs{a_N}\ge\tfrac12\sum V\log V-(2r+2)m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first show that doubling at each previous index prevents complete cancellation in
+the next row, then use the weights of the masks to estimate the total
+growth.
+
+At a boundary both inequalities in \eqref{eq:double} follow from $L_{ii}=1$
+and $a_i=2a_{i-1}$, while at a step we may assume that they hold through
+index $i-1$. In particular the preceding multipliers satisfy the geometric
+sum bound $\sum_{j<i-1}\abs{a_j}\le\abs{a_{i-1}}$, and the common bits
+guaranteed by \cref{lem:order} give $\eta_\alpha\le1/(4r)$, so
+\[
+ L_{i,i-1}\ge1-\sum_\alpha\eta_\alpha\ge3/4,\qquad
+ \abs{L_{ij}}\le1/(4r)\quad(j<i-1).
+\]
+Subtracting the possible contribution of the earlier terms from that of
+$a_{i-1}$ gives $\abs{L_{ii}a_i}\ge(3/4-1/(4r))\abs{a_{i-1}}$, which proves
+the first inequality in \eqref{eq:double}. Since the diagonal coefficient
+has absolute value $\prod_\alpha\eta_\alpha\le(4r)^{-r}$, the second
+inequality follows as well, completing the induction and giving
+$\abs{a_N}\ge2^{N-1}>0$.
+
+At a step within a group, each mask loses at most two bits on
+intersection with its predecessor, so \eqref{eq:double} gives the
+more precise estimate
+\begin{equation}\label{eq:weight}
+ \log\abs{a_i/a_{i-1}}\ge\sum_\alpha\abs{P_\alpha\cap Q_\alpha}-1
+                   \ge\wt(\mask_i)-2r-1.
+\end{equation}
+Each of the $rh$ bits occurs in half the tuples of its grid, giving total
+weight $V\log V/2$ before we remove any tuples. The only tuples that do not
+end a step are those discarded or placed first in a group, whose combined
+weight is at most
+\[
+             rh(d_h+g_h)\le r(r+2)V/h\le V.
+\]
+The loss of $2r+1$ in \eqref{eq:weight} occurs at most $V$ times per grid
+and the boundaries contribute nonnegative gains, so summing proves the
+growth estimate \eqref{eq:growth}.
+\end{proof}
+
+\section{Forcing all the equalities}\label{sec:sum}
+
+A second test for each step would require almost another $m$ vertices,
+but counting incidences between colors and rectangles in two ways lets us
+replace all those tests by one equality. Each grid contributes $V-d_h-g_h$ steps,
+at least $V/2$ for large $h$, so the total
+number $s$ of steps satisfies $m/2\le s\le m$. Counting for each color $x\in
+B$ the number $\nu(x)$ of rectangles $I_i^*$ containing $x$, including
+repetitions, gives the identity
+\[
+   \sum_{x\in B}\nu(x)-st/2^r
+        =\sum_{i:\,\text{step}}\bigl(\abs{I_i^*}-t/2^r\bigr).
+\]
+Since every summand on the right is nonnegative, we can impose all the
+equalities at once by requiring that
+\begin{equation}\label{eq:all}
+                       \sum_{x\in B}\nu(x)=st/2^r.
+\end{equation}
+The product description of the steps makes the left side accessible even
+though it involves almost as many rectangles as we have vertices.
+The lookup tables may require many edges, but their vertex cost depends
+only on the number of output bits, since we already have a signal for
+membership in each axis part.
+
+\begin{proposition}[Counting the incidences]\label[proposition]{prop:count}
+For $O_r(\log m)$ grids, $(\log m)^{O_r(1)}$ additional vertices suffice
+to force every step test to be tight. Conversely, if the step tests are
+tight and the colors of $B$ form blocks of size $2^b$, with
+$b=\lceil\log(s+1)\rceil$ and with all grid positions constant on each
+block, the corresponding set assignment extends across these operations
+provided $2^{b+r}\mid t$.
+\end{proposition}
+
+\begin{proof}
+The calculation has two stages, a Boolean circuit counting for each color
+separately and a sequence of averages summing the counts over $B$.
+We compute $\nu(x)$ directly from the axis indices, without reading the
+test vertices or constructing a signal for each rectangle. By
+\cref{lem:simulate} one circuit handles all $x\in B$ at once, each wire
+carrying the set of colors on which its bit is one. For each product $\prod_\alpha F_\alpha$ in
+\cref{lem:order}, part~\ref{it:products}, we count the pairs whose perturbed
+sign is positive at $z$ by tabulating on each axis $\alpha$ the function
+\[
+             \nu_\alpha(z)=\#\{(P,Q)\in F_\alpha:f_{P,Q}(z)=1\}.
+\]
+The choices on the axes are independent within this product, so exactly
+$\prod_\alpha\nu_\alpha(z_\alpha(x))$ of its rectangles contain $x$, and
+summing over all products gives $\nu(x)$.
+
+Each table entry is at most $2^h$, so the lookup in \cref{sec:rect} reads
+its $h+1$ bits with $h+1$ splits. For each bit, inclusion edges make the
+positive child the union of the axis parts indexed by the words $z$ for
+which that bit of $\nu_\alpha(z)$ is one. Partial products are bounded by
+$2^{rh}=V$ and partial sums of completed products by $s\le m$, so all the
+arithmetic uses $O(\log m)$ bits.
+
+At each position the parity and majority of the two input bits and the
+incoming carry give the output bit and outgoing carry respectively, so
+addition takes $O(\log m)$ gates. Multiplication takes $O((\log m)^2)$ gates by adding shifted copies
+of one input selected by the bits of the other. By the group bound
+\eqref{eq:groups} and the product decomposition in \cref{lem:order}, the
+number of products is polynomial in $\log m$ for fixed $r$, since $h\le\log
+m$.
+
+Only the sizes of the sets carried by the output wires matter in the
+second stage. Since $s<2^b\le2s$, we can write $\nu(x)$ with $b$ bits,
+numbered from zero at the least significant bit, and let $\bitset_j$
+consist of the colors for which bit $j$ is one. Successive halvings give the
+earlier bits their smaller weights if we start
+at $\avgset_0=\varnothing$ and impose
+\begin{equation}\label{eq:average}
+ \abs{\avgset_{j+1}}=\frac{\abs{\avgset_j}+\abs{\bitset_j}}2\quad(0\le j<b),
+ \qquad \abs{\avgset_b}=\frac{st}{2^{b+r}}.
+\end{equation}
+The averages give $2^i\abs{\avgset_i}=\sum_{j<i}2^j\abs{\bitset_j}$, so at
+$i=b$ the right side counts $\sum_{x\in B}\nu(x)$ and the final prescription
+gives \eqref{eq:all}. There are $b$ averages and a prescription costing
+$O(b+r)$ vertices, so their cost also fits the stated bound.
+
+For the converse, all Boolean outputs are constant on the given blocks,
+so $2^b\mid\abs{\bitset_j}$ for every $j$. Inductively
+$2^{b-j}\mid\abs{\avgset_j}$, since at stage $j<b$ both inputs can be
+halved and the sum of the halves fits in $B$. Tightness gives \eqref{eq:all} and hence the final target in
+\eqref{eq:average}, whose dyadic construction is feasible by
+$2^{b+r}\mid t$, so \cref{lem:simulate} gives a simultaneous realization
+of these operations.
+\end{proof}
+
+\section{The graph pair}\label{sec:pair}
+
+Here are all the parts of $H$, in the order in which we assemble them.
+Start with the reference triangle, the equal-split trees on each axis of
+each grid and the shared threshold signals. Add the two tests for each
+nonconstant discarded tuple and one for each step, then the signals and
+edges for the joins \eqref{eq:join}, the terminal prescription
+\eqref{eq:terminal} and the single incidence count of \cref{prop:count}.
+The remaining parts are a signed intersection for the first tuple, a
+split removing its uniform share, a chain of equal splits of the
+remainder, and finally leaves at $A$ to reach order $n$. We use exactly
+the edges specified by these operations, with a fresh signal for each
+new set and a single mirror for each signal that needs one.
+
+By \cref{prop:count} every step test is tight, so the terminal condition
+and \cref{lem:growth} give $c_i=ta_i/(4a_N)$ for every retained tuple.
+We shall turn the first of these coordinates into the overlap of two
+nonadjacent vertices and show that all the prescribed counts can be
+realized at the smallest multiplicity this overlap permits.
+
+\subsection{Forcing the overlap}
+
+We want the smallest positive overlap possible at the multiplicity we shall
+use to realize the prescribed coordinates, namely one common color. With
+$2^\gamma$ the largest grid volume, define the number $R$ of final halvings,
+the proposed multiplicity $q$ and the sign $\sigma$ by
+\begin{equation}\label{eq:period}
+        R=\gamma+b-r,\qquad q=4\abs{a_N}\,2^{\gamma+b},\qquad \sigma=\sgn(a_N).
+\end{equation}
+The factor $4\abs{a_N}$ clears the denominators of $c_i/t$, the factor
+$2^\gamma$ is divisible by every grid volume, and $2^b$ provides blocks of
+colors for the averages \eqref{eq:average}.
+
+We read the intersection for $\mask_1$ separately from the step tests,
+multiplying its first Walsh sign by $\sigma$ to make the excess over the
+uniform count positive. Since $\sigma c_1=t/(4\abs{a_N})$, the
+intersection formula \eqref{eq:read} gives a set of size
+\[
+                       t/2^r+t/(2^{r+2}\abs{a_N}).
+\]
+Splitting off a piece of prescribed size $t/2^r$ leaves an excess
+$\Pi_0$ of exactly $2^{\gamma+b-r}=2^R$ colors when $t=q$. We therefore
+halve $\Pi_0$ successively $R$ times, carrying the first child forward
+and calling its set $\Pi_j$ after $j$ halvings. At each of these $R$ equal
+splits we use two fresh children, both comparisons and only the second
+child's mirror. Before adding $uv$ we reuse only the first child,
+as the parent of the next split. Since $2^R/q=1/(2^{r+2}\abs{a_N})$ by
+\eqref{eq:period}, the initial and final sizes of the sets along the chain
+satisfy
+\begin{equation}\label{eq:tip}
+             \abs{\Pi_0}=2^Rt/q,\qquad \abs{\Pi_R}=t/q.
+\end{equation}
+Let $H$ be the resulting graph together with the padding leaves added in
+\cref{sec:count}, and take $u=B$ and $v=X_{\Pi_R}$, where the subscript
+refers to the signal with value $\Pi_R$. These vertices are nonadjacent and
+their common colors form precisely $\Pi_R$, forcing $q\mid t$ in every
+coloring of cost three.
+
+\subsection{Realizing the multiplicity}\label{sec:realize}
+
+\begin{proposition}[Realization]\label[proposition]{prop:realize}
+For the integer $q$ of \eqref{eq:period}, the graph $H$ admits a
+$(3q:q)$-coloring in which every grid position is constant on each
+block of a common partition of $B$ into blocks of size $2^b$.
+\end{proposition}
+
+\begin{proof}
+We first invert the change of basis on each grid, then use the common
+partition into blocks to meet the divisibility conditions of the
+counting circuit. For each grid we prescribe the
+fraction of $B$ assigned to a cell $\mathbf z$ by the inverse Walsh
+transform
+\begin{equation}\label{eq:inverse}
+ \frac1V\left(1+\frac1{4a_N}
+     \sum_{i:\,\mask_i\text{ in the grid}}a_i w_{\mask_i}(\mathbf z)\right).
+\end{equation}
+By the doubling estimate \eqref{eq:double} the multipliers satisfy
+$\sum_i\abs{a_i}\le2\abs{a_N}$ over all grids, so the correction to $1/V$ in
+each cell has absolute value at most $1/(2V)$. Every nonconstant character
+sums to zero on the grid by a bit flip, every character squares to one and
+two distinct characters multiply to a nonconstant character. Consequently
+the fractions sum to one, and summing them against each retained
+character gives $a_i/(4a_N)$, so the parity sum over $t$ colors is
+$ta_i/(4a_N)$. Every discarded nonconstant character has mean zero,
+as required for its parity sum to vanish. Since $r\ge2$ and each retained term contains a nonempty
+mask on every axis, summing over the other axes gives a uniform marginal on
+any one axis, as required for the equal splits in its tree.
+
+At multiplicity $q$ the fractions in \eqref{eq:inverse} give cell
+counts with a common power of two as a factor, since each count equals
+\[
+ 2^b\frac{2^\gamma}{V}
+   \left(4\abs{a_N}+\sigma\sum_{i:\,\mask_i\text{ in the grid}}
+                                       a_i w_{\mask_i}(\mathbf z)\right),
+\]
+an integer multiple of $2^b$. We may therefore partition $B$ once into
+blocks of $2^b$ colors and assign whole blocks to cells on each grid, since
+only the counts within individual grids have been specified. The equations
+for $a_i$ and the expansion of the scaled slack \eqref{eq:slack} make all tests
+tight, so the sum of the rectangle counts has the required value. Each
+ordinary intersection used at a boundary has size at most $5t/2^{r+2}$ by
+\eqref{eq:read}, so both sums in the joining condition \eqref{eq:join} fit
+because $10t/2^{r+2}\le t$.
+
+The integer $q$ is divisible by both $2^{b+r}$ and $2^{r+2}$, since
+$\gamma\ge r$ and $q=4\abs{a_N}2^{\gamma+b}$. Thus the blocks give all
+the hypotheses for the converse in \cref{prop:count}, and the same
+divisibilities supply the remaining fixed dyadic sizes. The final $R$
+halvings take the size $2^R$ down to one. By \cref{lem:simulate}, taking
+initial segments in $A$ and $C$ realizes all the signals simultaneously,
+and the padding leaves can use the colors of $B$.
+\end{proof}
+
+The reference triangle forces cost at least three, so the coloring of
+\cref{prop:realize} and its
+repetitions, together with $q\mid t$ at cost three, give $\cf(H)=3$ and
+$\T(H)=q\pos$. Since the covering argument of \cref{sec:intro} gives
+attainment after insertion and the forced overlap \eqref{eq:tip} rules out
+cost three, we have $\cf(H+uv)>3$. Replacing the one common color at $v$ by
+a fresh color gives cost $3+1/q$, which already suffices for \cref{thm:max}
+once we have bounded $q$ from below. The sharper upper bound of
+\cref{thm:pair} requires a different recoloring, which we give in
+\cref{app:edge} together with the proof of the limit \eqref{eq:limit}.
+
+\subsection{Every sufficiently large order}\label{sec:count}
+
+We choose the grids so that their total volume is close to $n$ and the
+vertices outside the tests fit in a small common cover, apart from the
+leaves used for padding. Fix $r\ge2$ with $1/r<\eps$ and adapt the binary
+expansion of Alon and V\~u~\cite[Sections~2.3--2.4]{AV} by using base $\rho=2^r$,
+so that each place value is a grid volume.
+
+Our space allowance for the other vertices depends on a lower cutoff
+$\hmin$ for the grid heights. We choose $\rho^{2\hmin}\le n<\rho^{2\hmin+2}$
+and put $\hmax=2\hmin+1$ and
+$\reserve=\lfloor n/\hmin^2\rfloor$. We reserve $\reserve$ vertices for
+tests in excess of the total volume, $\reserve$ for the other operations and
+at least $\reserve$ for padding, using the expansion
+\[
+       n-3\reserve=\sum_{h=0}^{\hmax}e_h\rho^h,\qquad 0\le e_h<\rho.
+\]
+For each $h\ge\hmin$ we take $e_h$ grids of volume $\rho^h$, omitting a
+total of less than $\rho^{\hmin}\le\sqrt n\le\reserve$ for large $n$ since
+$\hmin=\Theta_r(\log n)$. All the retained heights are then sufficiently
+large for the preceding construction, and the total volume satisfies
+\begin{equation}\label{eq:mass}
+             n-4\reserve\le m\le n-3\reserve,\qquad n/2\le m\le n.
+\end{equation}
+In particular we have a nonempty list of $O_r(\log m)$ grids and the leading
+nonzero digit gives $2^\gamma\le m<\rho 2^\gamma$. Combining these bounds
+with $m/2\le s\le m$ and $s<2^b\le2s$ shows that the factor by which the
+final chain divides the size of $\Pi_0$ satisfies
+\begin{equation}\label{eq:depth}
+       \frac{m^2}{2\rho^2}\le 2^R=\frac{2^\gamma 2^b}{\rho}
+                            \le\frac{2m^2}{\rho}.
+\end{equation}
+
+Since the constant tuple requires no test, a grid uses $V-d_h-g_h$ step
+tests and $2(d_h-1)$ discard tests, for a total of at most $V+d_h$. For
+large $\hmin$ the bound $d_h\le(r+1)V/h^3\le V/\hmin^2$ therefore puts the
+total number of tests at most $m+\lfloor m/\hmin^2\rfloor\le m+\reserve$.
+The group estimate \eqref{eq:groups} and the bound on the number of grids
+also give $m-s\le m/\hmin^2+(\log m)^{O_r(1)}=o(m)$, so almost every vertex
+is a step test.
+
+Call all vertices other than tests and padding leaves \emph{controls}, and
+let $\nctrl$ be their number. The trees on the axes and their mirrors use
+$O_r(\sum 2^h)=O_r(m^{1/r})$ vertices by the geometric sum, since each
+height occurs fewer than $\rho$ times. Apart from one extra signed
+intersection for the entire construction, we need only the first and last
+ordinary intersections of each group. By the product decomposition in
+\cref{lem:order}, each group needs at most $2^{r+1}-1$ products, each
+with one table per axis. A table has $2^h$ entries of at most $h+1$ bits
+each. A single split for each output bit serves all $2^h$ entries, so
+the number of entries affects only the edge count.
+
+Each output bit or ordinary intersection uses $O_r(1)$ vertices, and
+\eqref{eq:groups} bounds the number of these operations by a polynomial in $\log m$ for fixed
+$r$. Since $b,R=O_r(\log m)$, the same bound holds for the Boolean
+arithmetic, the joins, the fixed fractions and the final halvings, giving
+\begin{equation}\label{eq:controls}
+ \nctrl=O_r(m^{1/r})+(\log m)^{O_r(1)}=O_r(m^{1/r})=o(m).
+\end{equation}
+For large $n$ we thus have $\nctrl\le\min(\reserve,n^\eps)$ and have used at
+most $m+2\reserve\le n$ vertices, so we can pad to order $n$ with leaves at
+$A$ using the colors of $B$. Every signal is joined to the reference
+triangle and every other vertex has a path to it, making both graphs
+connected. The controls cover all edges of both graphs because no two tests
+or padding leaves are adjacent and the new edge joins two controls.
+
+The smaller grids cost only $O_r(n)$ in the growth estimate
+\eqref{eq:growth}, as we see by using $\log n<r(\hmax+1)$ and
+$\log(\rho^h)=rh$ to write
+\[
+ n\log n-\sum V\log V
+ \le r(n-m)(\hmax+1)+r\sum_{h=\hmin}^{\hmax}e_h\rho^h(\hmax+1-h).
+\]
+For the first term we have $(n-m)(\hmax+1)\le4n$ by the volume bound
+\eqref{eq:mass}, since $\hmax+1\le\hmin^2$ for large $\hmin$. For the second term we substitute
+$j=\hmax+1-h$ and use $e_h\le\rho-1$ to obtain the upper bound
+\[
+  r(\rho-1)\rho^{\hmax+1}\sum_{j\ge1}j\rho^{-j}
+       =r\rho^{\hmax+1}\frac{\rho}{\rho-1}\le2r\rho^2n,
+\]
+where the equality follows by summing $\sum_{k\ge1}\sum_{j\ge k}\rho^{-j}$.
+Thus $\sum V\log V\ge n\log n-O_r(n)$, and substituting in the growth
+estimate \eqref{eq:growth} gives $\log q\ge\tfrac12 n\log n-O_r(n)$
+because $q\ge\abs{a_N}$.
+
+\subsection{Ordinary coloring}
+
+Delete the tests, the split vertices $Z$ and the padding leaves. The
+remaining graph has a three-coloring obtained by assigning the empty
+set to every nonreference signal. In \eqref{eq:signal} take $t=1$ and give the reference triangle three
+distinct colors, observing that without $Z$ the children need not cover
+their parent and even a signal for the complement of the empty set
+can be empty. All inclusions,
+disjointness conditions and comparisons hold because the reference
+triangle serves as a signal only for a parent, and the edge $BX_{\Pi_R}$
+is respected since $X_{\Pi_R}=C$. The tests and split vertices $Z$ form an independent
+set, so we can give them a fourth color and color the leaves last.
+
+A three-coloring of $H$ would give $1\in\T(H)$, which is impossible
+because $q>1$, so both graphs have chromatic number four. The remaining assertions
+of \cref{thm:pair} are the upper bound for $\cf(H+uv)$ and the limit
+\eqref{eq:limit}, proved in \cref{app:edge}.
+
+\subsection{A lower bound on the size of the cover}
+
+A graph with large least optimal multiplicity needs many distinct
+neighborhoods outside a small vertex cover, as an adaptation of the
+Sperner argument of Xu and Zhu~\cite[v2, Section~2.1]{XZ} shows.
+
+\begin{proposition}\label[proposition]{prop:cover}
+For fixed $c_{\rm cov}>0$, if a graph of order $n$ has $\cf=3$ and least
+optimal multiplicity $q\ge n^{n/2}2^{-c_{\rm cov}n}$, every vertex cover
+of size $w_0$ satisfies
+\[
+ w_0+\binom{w_0}{\lfloor w_0/2\rfloor}\ge n-O(n/\log n).
+\]
+In particular, $w_0\ge\log n+\tfrac12\log\log n-O(1)$.
+\end{proposition}
+
+\begin{proof}
+We reduce the graph while preserving all feasible palette sizes and
+multiplicities, keeping the cover and one representative of each
+inclusion-maximal neighborhood among the vertices outside the cover. Every
+deleted vertex can copy the colors of a retained outside vertex whose
+neighborhood contains its own, so this reduction preserves every feasible
+pair of palette size and multiplicity. If $n'$ vertices remain, the least
+optimal multiplicity is still $q$ and the determinant bound therefore gives
+\[
+ \tfrac12 n\log n-c_{\rm cov}n\le\log q\le\log\mathfrak b_{n'}
+ \le\tfrac12 n'\log n+O(\log n).
+\]
+Thus $n'\ge n-O(n/\log n)$, so we need only bound the number of remaining
+outside neighborhoods, which form an antichain of subsets of the cover.
+
+By the permutation argument of Lubell~\cite{Lubell}, at most one member of
+the antichain can occur as an initial segment of a uniformly random ordering
+of the cover. Since a particular subset of size $i$ has probability
+$1/\binom{w_0}{i}\ge1/\binom{w_0}{\lfloor w_0/2\rfloor}$ of occurring,
+taking expectations gives the claimed inequality.
+
+The second assertion is immediate if $w_0\ge 2\log n$, so suppose
+$w_0<2\log n$ and put $j=\lfloor w_0/2\rfloor$. For large $n$ we have
+$\binom{w_0}{j}\ge n/2$, which first gives $w_0\ge\log n-1$ and then
+allows us to retain the square-root factor in the estimate
+\[
+  2^{-w_0}\binom{w_0}{j}
+  \le 4^{-j}\binom{2j}{j}
+  =\prod_{i=1}^j\left(1-\frac{1}{2i}\right)
+  \le \exp\!\left(-\frac12\sum_{i=1}^j\frac1i\right)
+  \le (j+1)^{-1/2}.
+\]
+For odd $w_0$ the first ratio is smaller by the factor
+$(2j+1)/(2j+2)$, and the last inequality uses
+$\sum_{i=1}^j1/i\ge\ln(j+1)$. Hence $2^{w_0}\ge(n/2)\sqrt{j+1}$,
+which gives the result since $j+1\ge(\log n)/2$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+The determinant bound leaves a linear term undetermined in the logarithm,
+and our construction raises three further questions about the cost of
+one edge and the sparsity of the graphs.
+
+\begin{enumerate}
+\item For $d(n)=D_n$ or $M_n$, does
+$\bigl(\tfrac12 n\log n-\log d(n)\bigr)/n$ have a limit, and if so is that
+limit one for either maximum?
+
+\item Can a nonintegral starting value give a smaller one-edge increase
+on the logarithmic scale, in the sense that
+$\limsup_{n\to\infty}\log(1/\delta_n)/(n\log n)>1/2$?
+
+\item The vertex $A$ has degree $n-o(n)$ in our construction because it
+is adjacent to every test. Is there an absolute constant $\Delta$ such
+that at every sufficiently large order $n$ some graph $G$ of maximum
+degree at most $\Delta$ satisfies
+$\log\den(\cf(G))\ge\tfrac12 n\log n-O(n)$?
+
+\item Given the lower bound in \cref{prop:cover}, can the common cover in
+\cref{thm:pair} have size at most $(\log n)^{\ell_{\rm cov}}$ while
+$q\ge n^{n/2}2^{-c_{\rm cov}n}$ for some absolute constants
+$\ell_{\rm cov},c_{\rm cov}>0$ and all sufficiently large $n$?
+\end{enumerate}
+
+\appendix
+
+\section{The cost of the edge}\label[appendix]{app:edge}
+
+The forced overlap at cost three tells us that the new edge raises the
+minimum, but to estimate the increase we must follow the construction in
+colorings of cost slightly above three. We first bound the errors in the
+rectangle counts and the triangular system to estimate the size of $\Pi_0$,
+then find the sharp loss at each of the final $R$ halvings. The distinction
+matters because the chain divides any error at $\Pi_0$ by $2^R$, whereas an
+error at the last split affects the overlap in full. We finish by giving a
+recoloring that attains the sharp loss at every split of the chain.
+
+Fix a $(k:t)$-coloring before or after insertion and give each color mass
+$1/t$, so that a set $U$ has mass $\mass U=\abs U/t$ and every vertex has
+mass one. The colors outside $A\cup B\cup C$ form a set $\mathcal E$ of mass
+$\delta=k/t-3$, and we put $\lambda=\nctrl\delta$, where $\nctrl$ counts the
+controls in \eqref{eq:controls}. Reading $U=X\cap B$, $U^C=W\cap C$ and the
+sets $\Pi_j$ in this coloring, we obtain the following estimate.
+
+\Needspace{6\baselineskip}
+\begin{proposition}[Stability]\label[proposition]{prop:stable}
+For a constant $K_r$ depending only on the number of axes, every such
+coloring satisfies
+\begin{equation}\label{eq:first}
+        \left|\,\mass{\Pi_0}-2^R/q\,\right|\le K_r m\lambda .
+\end{equation}
+\end{proposition}
+
+The depth bound \eqref{eq:depth} and the control count \eqref{eq:controls}
+give $m\nctrl/2^R=o(1)$, so this error contributes only $o(\delta)$ at
+the last child.
+
+\begin{proof}
+We first find one exceptional set for all Boolean operations and estimate
+the errors in the arithmetic on sizes. The sum of the resulting row errors
+will control the change in the first coordinate through the growth of the
+integer multipliers.
+
+\paragraph{One exceptional set.}
+
+The exceptional set can be chosen without reference to the depth of the
+Boolean circuit. Each triangle misses mass $\delta$ of the palette, so let $\Omega$ be the union
+in $B$ of the portions missed by the signal triangles, mirror triangles
+$(C,X',Y)$ and split triangles $(X_i,Y_j,Z)$. We can associate each such
+triangle with a distinct control, its signal vertex $W$, its mirror $Y$ or
+its split vertex $Z$. Since the reference triangle itself misses no color in
+$B$, we get $\mass\Omega\le\nctrl\delta=\lambda$ without counting any of the
+tests.
+
+Every color in $B\setminus\Omega$ occurs on exactly one of $X,X'$ in a
+signal triangle since $W$ avoids $B$, and on exactly one of $X',Y$ whenever
+the mirror is present. Thus $X'$ represents the complement of $U$ and $Y$
+represents $U$ there, so the inclusion and disjointness edges have their
+intended effect. In each split the children cover the parent because $Z$
+avoids $X_o$, and the inclusions give the reverse containment, while the
+edge $X_iB$ forces $U_i$ to be empty even on $\Omega$.
+
+It follows that off $\Omega$ the partitions on every axis give unique
+indices and all lookups and Boolean gates are simultaneously correct. Extend
+these indices arbitrarily to $\Omega$ and use them to define the rectangles,
+the counts $\nu(x)$ and the normalized coordinates $\bar
+c_{\mask}=t^{-1}\sum_{x\in B}w_{\mask}(\mathbf z(x))$. Every signal
+computing a Boolean function of the indices differs from the intended set
+only on $\Omega$, independently of the choice of extension.
+
+\paragraph{Errors in sizes.}
+
+For operations on sizes we need estimates that hold on the entire palette,
+starting with the relation between the portions of a signal in $B$ and $C$.
+If a signal triangle misses mass $\theta\le\delta$ of $C$, the remaining
+colors of $C$ occur on $W$ or $X$ since $X'$ avoids $C$. Counting the colors
+on $X$ according to their parts of the palette and using $0\le\mass{X\cap
+\mathcal E}\le\delta$ gives
+\[
+ 1=\mass U+1-\mass{U^C}-\theta+\mass{X\cap \mathcal E},\qquad
+             \left|\,\mass{U^C}-\mass U\,\right|\le\delta.
+\]
+Since a comparison edge $W_iX_j$ forces the inclusion $U_i^C\subseteq
+C\setminus X_j$ and $X_j$ avoids $A$, we can bound the mass of the first
+input in terms of the second by
+\[
+ \mass{U_i}\le\mass{U_i^C}+\delta\le\mass{C\setminus X_j}+\delta
+       =\mass{U_j}+\mass{X_j\cap \mathcal E}+\delta\le\mass{U_j}+2\delta.
+\]
+Thus two opposite comparisons copy a size to within $2\delta$, and we claim
+that the sum of the two child masses in a split satisfies
+\begin{equation}\label{eq:split}
+       \left|\,\mass{U_o}-\mass{U_i}-\mass{U_j}\,\right|\le2\delta.
+\end{equation}
+
+A deficit can arise only from colors in $U_o\setminus(U_i\cup
+U_j)$. Each such color misses $X_i$ and $Z$ and can therefore occur in
+the split triangle only on $Y_j$. If the color occurs on $Y_j$ then it misses $X'_j$
+as well as $X_j,W_j$, so every such color is missed by either the split
+triangle or the signal triangle of $j$, bounding the deficit by $2\delta$.
+
+Conversely, a color of $(U_i\cup U_j)\setminus U_o$ misses $X'_o$ by the
+inclusion edges and misses $W_o,X_o$ as well, bounding the excess of the
+union by $\delta$. A color in $U_i\cap U_j$ misses $C$ because it lies in
+$B$, misses $X'_j$ because it lies on $X_j$ and misses $Y_j$ because it lies
+on $X_i$. The mirror triangle therefore accounts for at most another
+$\delta$ of double counting, which proves the split estimate
+\eqref{eq:split}.
+
+In an equal split the children differ by at most $2\delta$, so the estimate
+for their sum puts each within $2\delta$ of half the parent. An addition has
+error at most $(2+2+2)\delta=6\delta$ relative to its inputs, counting one
+split and two copies, and an average therefore has error at most
+$(2+2+6)\delta=10\delta$.
+
+A full set obtained by complementing an empty signal has mass within
+$2\delta$ of one, and each successive halving contributes at most half the
+preceding error plus $2\delta$. Thus every dyadic piece has error at most
+$4\delta$, so at most $j$ pieces, $j$ additions and a final pair of
+comparisons give error at most $(10j+2)\delta$ for a fraction with
+denominator $2^j$, including the empty sum. In particular the threshold
+$2^{-p}$ and the terminal target $5/2^{r+2}$ have errors at most
+$(10p+2)\delta$ and $(10r+22)\delta$, respectively. For the target
+$s/2^{b+r}$ in the averaging rule we get the bound $(10r+12)\lambda$, since
+$b\le R$ by \eqref{eq:period} and the $R$ fresh split vertices give
+$R\le\nctrl$.
+
+\paragraph{The sum of the row errors.}
+
+The sum of the absolute errors in the triangular system is controlled by
+two quantities, a lower bound on each step slack and the signed sum of all
+step slacks obtained from the averages. We must also estimate the discarded nonconstant
+coordinates, which need no longer vanish in a coloring of cost $3+\delta$.
+
+For a test with rectangle $I$ on the extended indices, at most mass $\mass
+I+\mass\Omega$ is available in $B$, since every excluded color off $\Omega$
+occurs on the mirror of an excluded part. The threshold signal $U=U^{(p)}$
+leaves at most $1-\mass{U^C}$ available in $C$, while $A$ is forbidden and
+$\mathcal E$ supplies at most $\delta$. The unit mass required at the test vertex
+and the size estimates for the threshold therefore give
+\[
+ 1\le\mass I+\mass\Omega+1-\mass{U^C}+\delta,\qquad
+ \mass{U^C}\ge 2^{-p}-(10p+3)\delta.
+\]
+Since $\delta\le\lambda$ and $\mass\Omega\le\lambda$, we conclude that the
+slack of every test satisfies the lower bound
+\begin{equation}\label{eq:lower}
+       \mass I-2^{-p}\ge-\Phi_r\lambda,\qquad \Phi_r=10r+6.
+\end{equation}
+
+For a discarded nonconstant tuple of support size $p$ the two normalized
+expansions of the scaled slack \eqref{eq:slack} have leading terms $\bar c_{\mask}$
+and $-\bar c_{\mask}$. Each contains $2^p-2$ further terms with coefficients
+$\pm1$, all on proper nonempty subsets of the support and hence discarded.
+We can therefore bound $\abs{\bar c_{\mask}}$ by $\Gamma_p\lambda$ for every
+discarded nonconstant tuple of support size at most $p$, where
+\[
+           \Gamma_0=0,\qquad
+           \Gamma_p=2^p\Phi_r+(2^p-1)\Gamma_{p-1}.
+\]
+For the induction step, the lower bound \eqref{eq:lower} for both signs
+allows an error of $2^p\Phi_r\lambda$ in either direction and the
+remaining terms contribute at most $(2^p-2)\Gamma_{p-1}\lambda$.
+
+For the ordinary intersection of a retained tuple, subtracting one from the
+scaled mass removes the constant term. The proper nonempty subsets contribute
+at most $(2^r-2)\Gamma_r\lambda$, and replacing the intended intersection by
+the signal $U$ costs at most $2^r\mass\Omega$ after scaling. In particular, if we multiply the first sign by
+$\iota\in\{-1,1\}$ when forming the intersection, the resulting signal $U$
+satisfies
+\begin{equation}\label{eq:ordinary-error}
+ \left|2^r\mass U-1-\iota\bar c_{\mask}\right|\le\Psi_r\lambda,\qquad
+ \Psi_r=(2^r-2)\Gamma_r+2^r.
+\end{equation}
+
+We now estimate the sum of the step slacks $\xi_i=\mass{I_i^*}-2^{-r}$
+using the set $\widehat{\bitset}_j$ of colors for which bit $j$ of
+$\nu(x)$ is one on the extended indices. Its mass differs from that of the signal
+$\bitset_j$ by at most $\mass\Omega$, so the averaging rule
+\eqref{eq:average} gives
+\[
+ \left|\,\mass{\avgset_{j+1}}-
+         \frac{\mass{\avgset_j}+\mass{\widehat{\bitset}_j}}2\,\right|
+          \le10\delta+\mass\Omega/2\le11\lambda.
+\]
+Since $\avgset_0=\varnothing$ and each average halves the preceding error,
+we get an accumulated error of at most $22\lambda$ at $\avgset_b$. Combining
+this estimate with the error $(10r+12)\lambda$ from prescribing the final
+size in \eqref{eq:average}, we obtain
+\[
+  \left|2^{-b}\sum_{j<b}2^j\mass{\widehat{\bitset}_j}-s2^{-b-r}\right|
+    \le(10r+34)\lambda.
+\]
+For every extension of the indices, counting incidences between colors and
+rectangles gives $\sum_{j<b}2^j\mass{\widehat{\bitset}_j}
+=\sum_i\mass{I_i^*}$, where $i$ ranges over the $s$ steps throughout
+this calculation. We use $2^b\le2s\le2m$ and the bound
+$\max(0,-\xi_i)\le\Phi_r\lambda$ on each negative part from
+\eqref{eq:lower} to get
+\begin{align*}
+ \left|\sum_i\xi_i\right|&\le 2^b(10r+34)\lambda,\\
+ \sum_i\abs{\xi_i}
+   &=\sum_i\xi_i+2\sum_i\max(0,-\xi_i)
+      \le2m(10r+34+\Phi_r)\lambda.
+\end{align*}
+
+We now convert the slack estimates into bounds on the row errors
+$\zeta_i=\sum_{j\le i}L_{ij}\bar c_j$ for $2\le i\le N$, where $\bar
+c_j=\bar c_{\mask_j}$. At a step the absolute coefficient sum in the
+expansion of $2^r\xi_i$ is at most $\sum_{p=1}^r\binom rp3^p=4^r-1$ by the
+formula for a perturbed sign \eqref{eq:perturb}. Every term has nonempty
+support because the factors are balanced and use different axes, so removing
+the discarded terms leaves exactly $\zeta_i$ and gives
+\[
+             \abs{\zeta_i}\le2^r\abs{\xi_i}+(4^r-1)\Gamma_r\lambda.
+\]
+
+At a boundary the signals $U_i,U_{i-1}$ read the new and preceding ordinary
+intersections, with both fresh addends for $2\mass{U_{i-1}}$ compared
+directly with $U_{i-1}$. Each of the two additions in the joining condition
+\eqref{eq:join} contributes at most $6\delta$ to the error, the final pair
+of comparisons at most $2\delta$ and the threshold at most $(10r+2)\delta$,
+giving
+\[
+ \left|\,\mass{U_i}+2^{-r}-2\mass{U_{i-1}}\,\right|
+                         \le(6+6+2+10r+2)\delta.
+\]
+Multiplying by $2^r$ and applying the intersection estimate
+\eqref{eq:ordinary-error} with coefficients one and two gives the bound
+$\abs{\zeta_i}=\abs{\bar c_i-2\bar c_{i-1}}
+\le(3\Psi_r+2^r(10r+16))\lambda$. Combining this estimate with the step
+estimate and using the fact that there are at most $m$ rows of each kind
+gives
+\begin{equation}\label{eq:total}
+ \sum_{i=2}^N\abs{\zeta_i}\le E_r m\nctrl\delta
+\end{equation}
+with $E_r=2^{r+1}(10r+34+\Phi_r)+(4^r-1)\Gamma_r+3\Psi_r+2^r(10r+16)$.
+
+At the two ends of the system, applying the intersection estimate
+\eqref{eq:ordinary-error} to the terminal prescription and to the split
+defining $\Pi_0$ gives
+\begin{align}
+ \abs{\bar c_N-1/4}
+    &\le\bigl(\Psi_r+2^r(10r+22)\bigr)\lambda,\label{eq:last}\\
+ \left|2^r\mass{\Pi_0}-\sigma\bar c_1\right|
+    &\le\bigl(\Psi_r+2^r(10r+4)\bigr)\lambda.\label{eq:start}
+\end{align}
+In the first inequality the terminal mass multiplied by $2^r$ has target
+$5/4$, while in the second the prescribed piece and the split introduce
+errors of $(10r+2)\delta$ and $2\delta$, respectively, before scaling.
+
+\paragraph{Stability of the triangular system.}
+
+We want to infer the first coordinate from the last, with an error
+controlled by the sum in \eqref{eq:total} even when the diagonal entries
+$L_{ii}$ are very small. Since the doubling estimate \eqref{eq:double}
+bounds the products $L_{ii}a_i$ away from zero, we work with the ratios
+$y_i=\bar c_i/a_i$, which would all agree if the row errors vanished.
+We estimate their total variation using differences and deviations
+weighted by the relative sizes of the multipliers, defined by
+\[
+ \nabla y_i=y_i-y_{i-1}\quad(i>1),\qquad
+ \operatorname{TV}(y)=\sum_{i=2}^N\abs{\nabla y_i},\qquad
+ \mathrm{Dev}_i=\sum_{j<i}\frac{\abs{a_j}}{\abs{a_i}}\abs{y_i-y_j}.
+\]
+The weighted deviations start at $\mathrm{Dev}_1=0$, and the triangle
+inequality and the doubling of the absolute multipliers give
+\[
+ \mathrm{Dev}_i\le\frac{\abs{a_{i-1}}}{\abs{a_i}}\mathrm{Dev}_{i-1}
+       +\frac{\sum_{j<i}\abs{a_j}}{\abs{a_i}}\abs{\nabla y_i}
+       \le \mathrm{Dev}_{i-1}/2+\abs{\nabla y_i},
+\]
+so summing over $i$ gives $\sum_i\mathrm{Dev}_i\le2\operatorname{TV}(y)$.
+
+Subtracting $y_{i-1}$ times the exact row for the multipliers from row $i$
+for the normalized coordinates cancels the term with index $i-1$ and
+isolates the increment $\nabla y_i$ in
+\[
+ L_{ii}a_i\nabla y_i=\zeta_i-\sum_{j<i-1} L_{ij}a_j(y_j-y_{i-1}).
+\]
+Using $\abs{L_{ii}a_i}\ge\abs{a_{i-1}}/2$ and $\abs{L_{ij}}\le1/(4r)$ for
+$j<i-1$, both valid at a boundary as well as at a step, gives
+\[
+        \tfrac12\abs{\nabla y_i}\le
+              \abs{\zeta_i}/\abs{a_{i-1}}+\mathrm{Dev}_{i-1}/(4r).
+\]
+The factor $1/(4r)$ lets us absorb the earlier deviations into the variation
+we wish to bound, since they sum to at most $2\operatorname{TV}(y)$. Summing
+over $i$ and using $\abs{a_{i-1}}\ge1$ to bound the contribution of each row
+error therefore gives
+$(1/2-1/(2r))\operatorname{TV}(y)\le\sum_{i>1}\abs{\zeta_i}$. For $r\ge2$
+the row estimate \eqref{eq:total} thus yields $\operatorname{TV}(y)\le4E_r
+m\lambda$, so comparing the first ratio $y_1=\bar c_1$ with the last and
+using the terminal estimate \eqref{eq:last} gives
+\[
+ \left|\bar c_1-\frac1{4a_N}\right|
+   \le\operatorname{TV}(y)+\frac{\abs{\bar c_N-1/4}}{\abs{a_N}}
+   \le 4E_r m\lambda+\bigl(\Psi_r+2^r(10r+22)\bigr)\lambda.
+\]
+Combining this with the estimate \eqref{eq:start} for the initial split and
+the identity $2^{r+R}/q=\sigma/(4a_N)$ proves the desired bound
+\eqref{eq:first} with $K_r=2^{-r}(4E_r+2\Psi_r)+20r+26$.
+\end{proof}
+
+\subsection{The sharp loss in a halving}\label{app:half}
+
+The factor $1/3$ in the limit \eqref{eq:limit} comes from counting
+memberships in several vertices of a split together, so that we do not
+charge the same error twice. The estimate following \eqref{eq:split} allows a loss of
+$4\delta$ when we bound the mass of a parent in terms of its first child.
+The asymmetry of the two children saves one unit of $\delta$.
+
+\begin{lemma}[Sharp halving inequality]\label[lemma]{lem:sharp}
+In each of the last $R$ splits, with parent $U_o$ and children $U_i,U_j$
+in the order used in \cref{fig:sets}(b), the first child satisfies
+\begin{equation}\label{eq:sharp}
+                        \mass{U_o}\le2\mass{U_i}+3\delta.
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+We count memberships so that at most two are charged to any color except
+possibly one extra membership for each color outside the reference
+triangle. Count once for membership in $U_o$, twice for membership in
+$X_i\setminus B$ and once for membership in each of $W_j,X'_j,Y_j,Z$. On $B$
+the disjoint pairs $U_o,Z$ and $X'_j,Y_j$ give at most two counts per color
+since $W_j$ is absent, while outside $B\cup X_i$ the disjoint pairs
+$W_j,X'_j$ and $Y_j,Z$ give the same bound.
+
+In $X_i\setminus B$ only $X'_j$ can add to the double count, since $X_iW_j$
+is a comparison edge and $X_i,Y_j,Z$ form a triangle. Such an extra count
+lies in $\mathcal E$ because $X_i$ avoids $A$ and $X'_j$ avoids $C$, so summing
+gives
+\[
+ \mass{U_o}+2(1-\mass{U_i})+4\le2(3+\delta)+\delta,
+\]
+which rearranges to \eqref{eq:sharp}.
+\end{proof}
+
+After insertion the edge $uv$ forces $\Pi_R$ to be empty, so iterating the
+sharp inequality gives $\mass{\Pi_0}\le3(2^R-1)\delta$. Combining this upper
+bound with the estimate for the initial mass in \cref{prop:stable} shows that
+every coloring after insertion satisfies
+\begin{equation}\label{eq:price-lower}
+          q\delta\ge\frac{1}{3(1-2^{-R})+K_r m\nctrl/2^R}.
+\end{equation}
+
+\subsection{Matching the loss}
+
+Equality in \cref{lem:sharp} can be attained at all $R$ splits
+simultaneously by recoloring the chain while retaining the original
+coloring through $\Pi_0$. Starting with the initial-segment coloring of
+\cref{sec:realize} through $\Pi_0$, we repeat each old color $3(2^R-1)$
+times, keeping the copies consecutive in the orders on $A,C$. At the
+resulting multiplicity $3q(2^R-1)$ we add $2^R$ new colors, so the set $\mathcal E$
+of new colors has mass
+\[
+                          \delta_0=\frac{1}{3q(1-2^{-R})}.
+\]
+Working back from zero mass at $\Pi_R$ gives the required masses
+$\phi_\ell=3(2^{R-\ell}-1)\delta_0$ at $\Pi_\ell$ for $0\le\ell\le R$, in
+agreement with the initial mass $\phi_0=2^R/q=\mass{\Pi_0}$.
+
+\Needspace{7\baselineskip}
+At split $\ell$, for $1\le\ell\le R$, the parent $U_o=\Pi_{\ell-1}$ has mass
+$\phi_{\ell-1}=2\phi_\ell+3\delta_0$, and both $\phi_\ell$ and $\delta_0$
+are integral multiples of the mass of one color. We can therefore choose
+disjoint $U_i,U_j,U_{\rm gap}\subseteq U_o$ of masses
+$\phi_\ell,\phi_\ell+\delta_0,\delta_0$, respectively, leaving mass
+$\delta_0$ over. We also take initial segments $A^-,C^-$ of $A,C$ of mass
+$\phi_\ell+\delta_0$ and an initial segment $A^+$ of $A$ of mass
+$\phi_\ell+2\delta_0$, all of which fit since $2\phi_\ell+3\delta_0\le1$.
+
+With the new colors used at $X_i$ and $X'_j$, we give the two children, the
+mirror of the second child and the split vertex the assignments
+\begin{align*}
+ X_i&=U_i\cup(C\setminus C^-)\cup \mathcal E, & X_j&=U_j\cup(C\setminus C^-),\\
+ W_i&=C^-\cup(A\setminus A^-), & W_j&=C^-\cup(A\setminus A^-),\\
+ X'_i&=A^-\cup(B\setminus(U_i\cup U_{\rm gap})), &
+ X'_j&=A^-\cup(B\setminus(U_j\cup U_{\rm gap}))\cup \mathcal E,\\
+ Y_j&=U_j\cup U_{\rm gap}\cup(A\setminus A^+), &
+ Z&=(B\setminus U_o)\cup A^+\cup C^-.
+\end{align*}
+Each set has mass one, as we see for example by adding the three
+contributions $1-2\phi_\ell-3\delta_0$, $\phi_\ell+2\delta_0$ and
+$\phi_\ell+\delta_0$ to $Z$. The unused part of $U_o$ misses the split
+triangle and $U_{\rm gap}$ misses the second child's signal triangle, so
+these omissions and the difference in the children's masses give the three
+units of $\delta_0$ in \eqref{eq:sharp}.
+
+Both signal triangles satisfy the reference exclusions, and in each
+triangle $W$ uses the prefix $C^-$
+omitted by $X$ and the suffix $A\setminus A^-$ omitted by $X'$. The
+deletions separate $X$ and $X'$ on $B$, and the two vertices $X_i,X'_j$
+using $\mathcal E$ lie in different triangles and are nonadjacent. Equality of the
+two $W$ sets gives both comparisons, while the mirror $Y_j$ avoids $C,X'_j$
+since $A^-\subseteq A^+$. In the split triangle the portions in $B$ are
+disjoint by the choice of $U_i,U_j,U_{\rm gap}$, those in $A,C$ by the
+prefixes, and only $X_i$ uses $\mathcal E$.
+
+For the inclusion edges it suffices that $X'_o$ avoid $U_o,C,\mathcal E$, while the
+edge to $Z$ holds if $X_o$ avoids $A$ and $C^-$ and has $B$-portion $U_o$.
+Initially both conditions follow from the signal representation
+\eqref{eq:signal}, since $X_o$ omits a prefix of mass
+$\mass{U_o}\ge\phi_\ell+\delta_0$. These conditions persist because $X'_i$
+avoids $U_i,C,\mathcal E$ and $X_i$ omits a prefix of mass
+$\phi_\ell+\delta_0\ge\mass{U_i}$, at least the next required prefix.
+
+The first child $\Pi_\ell=U_i$ has mass $\phi_\ell$, which is zero at
+$\ell=R$, so the last $X_i$ avoids $B$ and the new edge is respected. Since
+$R\ge2$ for large $n$, the resulting cost $3+\delta_0$ gives the claimed
+upper bound on $\cf(H+uv)$ by $\delta_0\le4/(9q)$. Finally, the
+bounds on volume, depth and controls in \eqref{eq:mass}, \eqref{eq:depth}
+and \eqref{eq:controls} give $(1+m\nctrl)2^{-R}=O_r(n^{-1+1/r})$. Both
+$q\delta_0$ and the lower bound in \eqref{eq:price-lower} are therefore
+$1/3+O_r(n^{-1+1/r})$, which proves the limit \eqref{eq:limit} and completes
+the proof of \cref{thm:pair}.
+
+\Needspace{23\baselineskip}
+\section{Lean verification}\label[appendix]{app:lean}
+
+The Lean~4 formalization proves \cref{thm:max,thm:pair} using
+\emph{a different graph satisfying the same statements}. It identifies
+signals representing equal sets in the exhibited coloring and imposes
+all valid inclusions, disjointness conditions and size comparisons among
+them. Identical tests may share a vertex. A second chain of fresh
+vertices starts at the same $\Pi_0$ and supplies the endpoint of the new
+edge, so the comparisons do not restrict the recoloring of this chain.
+In the paper each new signal has its own vertices and one chain suffices.
+The formal proof obtains the finite bound $4/(9q)$ from the limit,
+whereas \cref{app:edge} proves it directly for $R\ge2$.
+
+The code for the statements in \cref{tab:lean} is in the ancillary files,
+with build instructions and full declaration names in \code{anc/README.txt}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper result & Lean name & Formal scope\\
+\midrule
+\cref{thm:max} & \code{theorem1} & Attainment and both logarithmic bounds\\
+\cref{thm:pair} & \code{theorem2} & Graph pair, overlap, finite bound and limit\\
+\cref{lem:order} & \code{raw\_group} & Traversal and products in part~\ref{it:products}\\
+\cref{lem:growth} & \code{joined\_grids} & Integer multipliers and growth across grids\\
+\eqref{eq:total} & \code{Wiring.residuals} & Absolute row errors, with a larger constant\\
+\bottomrule
+\end{tabular}
+\caption{Statements and intermediate estimates verified in Lean.}
+\label{tab:lean}
+\end{table}
+
+\section*{How this work was produced}\label[method]{sec:method}
+\addcontentsline{toc}{section}{How this work was produced}
+
+The results in this paper were obtained by an autonomous research system
+designed by the author. Within that system, OpenAI's Codex agent running
+the model GPT-6.3 Astra proposed and pursued research directions, found
+and proved the results, wrote the Lean 4 formalization and drafted the
+text. The author designed the system's architecture and its verification
+protocol, set its research priorities, selected the results reported
+here and directed the revision of the manuscript. The author read the
+complete manuscript and worked through the main arguments. Theorems 1
+and 2 are formalized in Lean 4; the formalization is included as
+ancillary files and depends only on Lean's standard axioms. The paper
+was then examined in separate adversarial reviews by models from a
+different developer, Anthropic's Claude Opus 5.5 and Claude Fable 5.2,
+which rebuilt the formalization, checked the arguments outside it,
+searched the literature for prior work and checked the attributions
+against the cited sources. The author takes full responsibility for the
+content of this paper.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

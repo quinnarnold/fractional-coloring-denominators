@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+title: "Large denominators and optimal multiplicities in fractional graph coloring"
+authors:
+  - family-names: Arnold
+    given-names: Quinn
+    affiliation: Bryant University
+date-released: 2026-12-17
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/quinnarnold/fractional-coloring-denominators"
+abstract: "Let $D_n$ be the largest reduced denominator of the fractional chromatic number of a graph on $n$ vertices. We prove that $\log_2 D_n=\frac{1}{2} n\log_2 n-\Theta(n)$, so the classical determinant bound is tight up to a factor $2^{O(n)}$. Previous lower bounds were exponential; the best, which follows from the tower formula of Xu and Zhu, is $D_n\ge 3^{n/3-O(\log n)}$ for every sufficiently large $n$. Our construction starts with graphs for which the denominator is one, yet every optimal coloring must give each vertex many colors. For every sufficiently large $n$ we construct an $n$-vertex graph of fractional chromatic number three whose optimal multiplicities are precisely the positive multiples of an integer $q\ge n^{n/2}2^{-O(n)}$. Adding one specified edge raises the fractional chromatic number by $(1+o(1))/(3q)$, forcing a reduced denominator of at least $(3-o(1))q$."
+keywords:
+  - "fractional chromatic number"
+  - "graph coloring"
+  - "reduced denominator"
+  - "multicoloring"
+  - "Lean 4"
