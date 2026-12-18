@@ -7,7 +7,7 @@ authors:
     given-names: Quinn
     affiliation: Bryant University
 date-released: 2026-12-17
-version: "1.0"
+version: "1.0.1"
 doi: 10.5281/zenodo.25364391
 license: CC-BY-4.0
 repository-code: "https://github.com/quinnarnold/fractional-coloring-denominators"
